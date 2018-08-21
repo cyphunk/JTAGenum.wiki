@@ -402,5 +402,5 @@ You can use the byte offsets and slice the file (dd is your friend) and attempt 
 
 While the general specifications of electrical characteristics and basic JTAG functionality is standard between vendors there can be some variations. Here is an archive of some vendor documentation concerning JTAG.
 
-* ARM (< a href="documentation/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.pdf">full spec pdf</a>, <a href="documentation/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.png">electrical only</a>)
-* Freescale MC56F827xx (<a href="documentation/Freescale_MC56F827xx_JTAG_Eletrical_Page4.pdf">full spec pdf</a>, < href="documentation/Freescale_MC56F827xx_JTAG_Eletrical_Page4.png">electrical only</a>)
+* ARM (<a href="documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.pdf">full spec pdf</a>, <a href="documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.png">electrical only</a>)
+* Freescale MC56F827xx (<a href="documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.pdf">full spec pdf</a>, < href="documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.png">electrical only</a>)
