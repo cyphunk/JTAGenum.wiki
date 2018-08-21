@@ -3,7 +3,13 @@
 
 [[/images/heckmeck 21.jpg]]
 
+
 <img src="images/heckmeck 21.jpg" align=left>
+
+<div style="align:left">
+<img src="images/heckmeck 21.jpg" width=200><br>
+Caption goes here
+</div>
 
 [[/raw/master/images/heckmeck 21.jpg]]
 
