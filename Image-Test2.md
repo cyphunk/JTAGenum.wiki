@@ -6,7 +6,7 @@
 
 
 <figure style="float:left">
-<img src="images/heckmeck 21.jpg" width=200><figcaption>
+<img src="images/heckmeck 21.jpg" width=200><br><figcaption>
 Caption goes here</figcaption>
 </figure>
 
