@@ -1,16 +1,10 @@
+__TOC__
+
+= a =
 
 [[images/heckmeck 21.jpg]]
 
 [[/images/heckmeck 21.jpg]]
-
-
-
-<p>
-<img src="images/heckmeck 21.jpg" width=200><br>
-Caption goes here
-</p>
-
-testing
 
 [[/raw/master/images/heckmeck 21.jpg]]
 
@@ -26,6 +20,14 @@ testing
 
 [[../../blob/master/images/heckmeck 21.jpg]]
 
+= b align left =
+
+<img src="images/heckmeck 21.jpg" width=200 align=left><br>
+Caption goes here
+
+testing
+
+= c =
 
 [[Image:images/heckmeck 21.jpg]]
 
@@ -45,6 +47,7 @@ testing
 
 [[Image:../../blob/master/images/heckmeck 21.jpg]]
 
+= d =
 
 ![](images/heckmeck 21.jpg)
 
@@ -66,6 +69,8 @@ testing
 
 [[https://github.com/cyphunk/JTAGenum/wiki/blob/master/images/heckmeck 21.jpg]]
 [[https://github.com/cyphunk/JTAGenum/wiki/master/images/heckmeck 21.jpg]]
+
+= etc =
 
 <img src="images/heckmeck 21.jpg">
 
