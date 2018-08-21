@@ -25,7 +25,7 @@ Each might require different debug interfaces. Each also bring their own nuances
 
 <br>
 {|
-! colspan="3"| Epoxy protection top, exposed pins of chip bottom
+! colspan="4"| Epoxy protection top, exposed pins of chip bottom
 |-
 | style="width: 10%; text-align:right;"| ''' Top '''
 | style="width: 40%; text-align:right;"| [[images/a_top_detail.jpg|x150px]]
