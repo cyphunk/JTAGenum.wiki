@@ -78,7 +78,7 @@ For each pin, choose 1 as the TX pin and send a wakeup signal (such as a carriag
     0x0A -> PIN35:	PIN40=0
     0x41 -> PIN35:	PIN40=0
     0x41 -> PIN27:	PIN40=1
-    0x41 -> PIN37:	PIN40=0  PIN27=1  
+    0x41 -> PIN37:	PIN40=0  PIN27=1
     [...]
     baud: 115200
     0x0A -> PIN33:	PIN27=1  PIN27=0  PIN40=1  PIN27=1  PIN27=0  PIN27=1  PIN27=0  PIN27=1
