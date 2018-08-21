@@ -108,6 +108,7 @@ When an active pin(s) is found, connect to a serial cable to explore further. It
 == JTAG ==
 
 [[images/jtag_onedge.jpg|thumb|200px|''JTAG on chips edge. Yes, it is possible to connect to these'']]
+
 JTAG can be used to debug running software, check the health of solder joints, check connectivity between IC's and checking or setting the state of pins on a JTAG enabled IC. JTAG IC's can be chained together so that one bus (set of pins) can be used for all of them. There are 4 pins required. TDI (input) TDO (output) TMS (state machine) TCK (clock). TDI and TMS require a pull-up resister between 1k and 10k. More commonly 4.7k is used and if you find such resistors on your board these and neighboring contact points are good places to start scanning.
 
 === How it works ===
