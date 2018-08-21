@@ -10,7 +10,6 @@ This document covers embedded analysis techniques and tools. This is a resurrect
 __TOC__
 <br>
 
-
 <br>
 = Introduction =
 <blockquote>''All non-trivial abstractions to some degree are leaky'' -- [http://www.joelonsoftware.com/articles/LeakyAbstractions.html Joel on Software]</blockquote>
@@ -27,8 +26,8 @@ Each might require different debug interfaces. Each also bring their own nuances
 {| style="caption-side:bottom; "
 |+ ''Epoxy protection top, exposed pins of chip bottom''
 | style="width: 10%; text-align:right;"| ''' Top '''
-| style="width: 40%; text-align:right;"| [[Image:a_top_detail.jpg|x150px]]
-| style="width: 40%; text-align:left;"| [[Image:a_bottom_detail.jpg|x150px]]
+| style="width: 40%; text-align:right;"| [[images/a_top_detail.jpg|x150px]]
+| style="width: 40%; text-align:left;"| [[images/a_bottom_detail.jpg|x150px]]
 | style="width: 10%; text-align:left;"| ''' Bottom '''
 |}
 <br>
@@ -36,7 +35,7 @@ Each might require different debug interfaces. Each also bring their own nuances
 <br>
 = Debug Interfaces =
 <br>
-[[Image:MG_8990.jpg|750px]]
+[[images/_MG_8990.jpg|750px]]
 <br>
 <br>
 == Voltage Levels ==
@@ -50,7 +49,7 @@ If you think about serial and embedded devices the first thing that comes to min
 
 === Serial Scanning ===
 
-[[Image:Scanning.png|right|250px]]
+[[images/scanning.png|right|250px]]
 
 RS232enum ([http://github.com/cyphunk/RS232enum code]) is a Arduino based program that can be used to scan and find serial on 30+ pins, vias (through-holes) and pads. First you should determine the set of pins to scan. Checking the voltage level of all possible target pins, pads and vias can help reduce the set. Serial will be commonly found at +/- 3.3v, 5v and sometimes +/- 12v. 3.3v is a very common TTL level found in embedded electronics so this characteristic in itself does not indicate serial. Connect your Arduino to the target pins and load the sketch onto your arduino and then open a serial console at 115200 buad.
 
@@ -107,7 +106,7 @@ When an active pin(s) is found, connect to a serial cable to explore further. It
 <br>
 == JTAG ==
 
-[[Image:Jtag_onedge.jpg|thumb|200px|''JTAG on chips edge. Yes, it is possible to connect to these'']]
+[[images/jtag_onedge.jpg|thumb|200px|''JTAG on chips edge. Yes, it is possible to connect to these'']]
 JTAG can be used to debug running software, check the health of solder joints, check connectivity between IC's and checking or setting the state of pins on a JTAG enabled IC. JTAG IC's can be chained together so that one bus (set of pins) can be used for all of them. There are 4 pins required. TDI (input) TDO (output) TMS (state machine) TCK (clock). TDI and TMS require a pull-up resister between 1k and 10k. More commonly 4.7k is used and if you find such resistors on your board these and neighboring contact points are good places to start scanning.
 
 === How it works ===
@@ -137,7 +136,7 @@ File:jtag_16.png|Several JTAG enabled chips can be chained together on the same 
 
 === JTAG Scanning ===
 
-[[image:Jtagenum_on_router.jpg|thumb|350px|''Scanning pins on target'']] JTAG scanning tools assume that the target chip(s) are in one of two possible default states. Either the IDCODE state or BYPASS state. In the '''IDCODE state''' the chips IDCODE register will be the default register attached to the TDO pin (output). So if you were to monitor the TDO line and clock the chip (TCK) 32 times you should see a valid IDCODE on the output. In the '''BYPASS state''' the BYPASS register will be set between TDI and TDO. In this mode you can clock (TCK) into the chip (TDI) a known bit pattern and check for it on the output (TDO). The scanning tool you choose will likely attempt these possible states, or attempt to place a chip into one of these states (through use of the TMS line) with every possible pin combination you connect.<br clear=all>
+[[images/jtagenum_on_router.jpg|thumb|350px|''Scanning pins on target'']] JTAG scanning tools assume that the target chip(s) are in one of two possible default states. Either the IDCODE state or BYPASS state. In the '''IDCODE state''' the chips IDCODE register will be the default register attached to the TDO pin (output). So if you were to monitor the TDO line and clock the chip (TCK) 32 times you should see a valid IDCODE on the output. In the '''BYPASS state''' the BYPASS register will be set between TDI and TDO. In this mode you can clock (TCK) into the chip (TDI) a known bit pattern and check for it on the output (TDO). The scanning tool you choose will likely attempt these possible states, or attempt to place a chip into one of these states (through use of the TMS line) with every possible pin combination you connect.<br clear=all>
 
 '''Scanning Tools'''
 
@@ -205,7 +204,7 @@ At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of t
 <br>
 
 = FLASH Dumping =
-[[Image:MG_9597.jpg|750px]]
+[[images/_MG_9597.jpg|750px]]
 <br>
 
 <br>
@@ -215,16 +214,16 @@ FLASH memory come in various forms. NAND and NOR are both common types. NOR uses
 
 The following breadboard layout shows (made with [http://fritzing.org Fritzing], [http://github.com/cyphunk/ParallelFLASHDumper/blob/master/ParallelFLASHDumper.fz sketch/source]) an ardiuno board connected to a FLASH chip with 23 address pins and 16 data pins. Shift registers are used to take one line of the arduino and turn it into 23 address lines (serial to parallel shift registers) and take the 16 data lines and convert it back into bytes sent across another arduino line (parallel to serial shift registers). To desolder and remove a TSOP FLASH chip from your target [http://vimeo.com/11699576 see this video].
 
-[[Image:ParallelFLASHDumper.fz.png|x240px]][[Image:Flash_dump_example.jpg|x240px]]
+[[images/ParallelFLASHDumper.fz.png|x240px]][[images/flash_dump_example.jpg|x240px]]
 
 
 The code might need to be modified depending on the order and specifics of the state pins for your target FLASH chip. The following image shows the order and state for a Spansion FLASH chip. The minimum timing specifications (tRC, tACC, etc) are not important. What is important to note is that, in this example, RESET# and WE# are pulled high first, the the address is sent, then CE# and OE# are pulled low, then data is read.
 
-[[Image:FLASH_readtiming.png|500px]]
+[[images/FLASH_readtiming.png|500px]]
 
 You will also need to know where the address, data and state pins are on the chip. Likewise this is found in the datasheet.
 
-[[Image:FLASH_pinfootprint.png|500px]]
+[[images/FLASH_pinfootprint.png|500px]]
 
 <br>
 == NAND ==
@@ -260,7 +259,7 @@ Traces on the PCB of the target between various components may provide clues as 
 
 Typically a image editor that supports layers such as Gimp are Photoshop are used. Images are taken of top and bottom of the target board and then aligned in the image editor (see video tutorial from before for detail of this process). Then traces are made on additional layers. Alternatively at the 27C3 [http://github.com/unixdj/depcb DePCB] was presented which does not help in aligning but does provide a simple way to trace and move between layers and selection of lines that help in highlighting a trace on click.
 
-[[Image:depcb_test_top.png|400px]] top<br><br>[[Image:depcb_test_bottom.png|400px]] bottom
+[[images/depcb_test_top.png|400px]] top<br><br>[[images/depcb_test_bottom.png|400px]] bottom
 
 <br>
 <br>
@@ -272,7 +271,7 @@ The tools you use to interface with either debug ports or memory chips will need
 
 When using an Arduino, for example, the vanilla boards operate at 5 volts. You can purchase various clones and version that also work at 3.3v (such as the Teensy++ which provides a location to install a voltage regulator for 3.3v). If yours does not support 3.3v and you have a 3.3v target you can supply a 3.3v lab or battery power supply to the Arduino's power pins. The micro-controllers used by Arduino's and most clones (including the Teensy++) do not support operation at lower voltages.
 
-[[Image:DSC06723.jpg|thumb|350px|''Voltage level shifters between target and Arduino'']] For 1.8v and lower you can use level shifters. Cheap 4 or 8 pin bidirectional shift boards can be found at [https://www.sparkfun.com/products/12009 Sparkfun] (check [http://tinkersoup.de Tinkersoup] for EU distribution), [http://www.adafruit.com/product/395 Adafruit] and others. For this arrangement you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the Vcc pin from your Arduino as the reference voltage for the HIGH side. Note: a Teensy++ and other boards that are already stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So run your board at its native voltage.
+[[images/DSC06723.jpg|thumb|350px|''Voltage level shifters between target and Arduino'']] For 1.8v and lower you can use level shifters. Cheap 4 or 8 pin bidirectional shift boards can be found at [https://www.sparkfun.com/products/12009 Sparkfun] (check [http://tinkersoup.de Tinkersoup] for EU distribution), [http://www.adafruit.com/product/395 Adafruit] and others. For this arrangement you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the Vcc pin from your Arduino as the reference voltage for the HIGH side. Note: a Teensy++ and other boards that are already stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So run your board at its native voltage.
 <br clear=all>
 
 == JTAG Software and Cables ==
@@ -297,19 +296,19 @@ The python based [https://github.com/devttys0/binwalk Binwalk] tool provides ent
 
 4MB JPEG
 
-[[Image:4mbjpg.entropy.png|500px]]
+[[images/4mbjpg.entropy.png|500px]]
 
 Random (''dd if=/dev/random of=random bs=1m count=4'')
 
-[[Image:Random.entropy.png|500px]]
+[[images/random.entropy.png|500px]]
 
 Random Ziped. Notice common zip meta data cause larger Y scale
 
-[[Image:Random.zip.entropy.png|500px]]
+[[images/random.zip.entropy.png|500px]]
 
 Random 4MB JPEG encrypted with RC2
 
-[[Image:4mbpng.rc2.entropy.png|500px]]
+[[images/4mbpng.rc2.entropy.png|500px]]
 
 Note that if you have a binary image or firmware image the compressed portions, encrypted portions and plaintext will become clearer as Y scales change.
 
