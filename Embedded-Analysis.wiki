@@ -164,28 +164,30 @@ the optional TRST line resets the TAP when toggled.
 ! Platform
 ! Pin&nbsp;max
 ! Voltages
-! Note
 |- style="vertical-align:top;"
 | JTAGenum
 | [http://github.com/cyphunk/JTAGenum code/docs]
 | Arduino
 | 13&nbsp;to&nbsp;46
 | 5v, 3.3v
-| Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46). Requires voltage shifting for 1.8v or lower targets. see [[#Voltage_Shifting|Voltage Appendix]] for voltage level shift configurations
+|-
+| colspan="5" | Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46). Requires voltage shifting for 1.8v or lower targets. see [[#Voltage_Shifting|Voltage Appendix]] for voltage level shift configurations
 |- style="vertical-align:top;"
 | JTAGulator
 | [http://www.grandideastudio.com/portfolio/jtagulator/ code/docs]
 | Parallax
 | 21
 | 1.2v, 1.8v, 2.5, 3.3v
-| Board is designed for this task and provides support for low voltages without requiring voltage shifters
+|-
+| colspan="5" | Board is designed for this task and provides support for low voltages without requiring voltage shifters
 |- style="vertical-align:top;"
 | JTAG&nbsp;Finder
 | [http://www.c3a.de/wiki/index.php/JTAG_Finder code/docs]
 | AVR microcontroller
 | 13&nbsp;to&nbsp;46
 | 5v, 3.3v
-| This was one of the first (if not the) JTAG scanners. People that don't care for Arduino may prefer this solution. Same voltage considerations required as with JTAGEnum.
+|-
+| colspan="5" | This was one of the first (if not the) JTAG scanners. People that don't care for Arduino may prefer this solution. Same voltage considerations required as with JTAGEnum.
 |}
 
 === JTAG Scanning By Hand ===
