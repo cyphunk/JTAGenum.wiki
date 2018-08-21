@@ -290,8 +290,13 @@ Additional clues can be found with a discerning eye toward the aesthetics of the
 Traces on the PCB of the target between various components may provide clues as to the purpose of pins or pin sets. For example in [https://www.youtube.com/watch?v=9AfArfgJHsk this video tutorial] an aesthetic clue provided in the form of some pads having solder already, in addition to tracing, leads to determining the JTAG header cluster.
 
 Typically a image editor that supports layers such as Gimp are Photoshop are used. Images are taken of top and bottom of the target board and then aligned in the image editor (see video tutorial from before for detail of this process). Then traces are made on additional layers. Alternatively at the 27C3 [http://github.com/unixdj/depcb DePCB] was presented which does not help in aligning but does provide a simple way to trace and move between layers and selection of lines that help in highlighting a trace on click.
-
-[[images/depcb_test_top.png|400px]] top<br><br>[[images/depcb_test_bottom.png|400px]] bottom
+{|
+! top
+! bottom
+|-
+| [[images/depcb_test_top.png|400px]]
+| [[images/depcb_test_bottom.png|400px]]
+|}
 
 <br>
 <br>
