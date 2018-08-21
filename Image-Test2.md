@@ -63,6 +63,6 @@
 <img src="/images/heckmeck 21.jpg">
 
 <figure>
-  <img src="images/heckmeck 21.jpg" width=200>
-    <figcaption>Caption goes here</figcaption>
+<img src="images/heckmeck 21.jpg" width=200>
+<figcaption>Caption goes here</figcaption>
 </figure>
