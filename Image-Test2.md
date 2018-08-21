@@ -5,9 +5,9 @@
 
 
 
-<p style="float:left;">
-<img src="images/heckmeck 21.jpg" width=200><br><figcaption>
-Caption goes here</figcaption>
+<p style="float: left;">
+<img src="images/heckmeck 21.jpg" width=200><br>
+Caption goes here
 </p>
 
 testing
