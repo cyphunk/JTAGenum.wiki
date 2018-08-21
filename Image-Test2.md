@@ -5,7 +5,7 @@
 
 
 
-<p float=left>
+<p>
 <img src="images/heckmeck 21.jpg" width=200><br>
 Caption goes here
 </p>
