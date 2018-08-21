@@ -152,20 +152,6 @@ the optional TRST line resets the TAP when toggled.
 | Several JTAG enabled chips can be chained together on the same lines. In this example the first is set to access the Boundary Scan register, and the second is set in BYPASS mode
 |}
 
-<gallery caption="JTAG" widths="200px" heights="200px" perrow="3">
-File:jtag_2.png|The JTAG registers and lines (pins)
-File:jtag_3.png|Input line
-File:jtag_4.png|Output line
-File:jtag_5.png|Clock line
-File:jtag_6.png|State machine line
-File:jtag_8.png|Provided the ID register (IDCODE) is the default on reset we only need to toggle TCK and read the output on TDO
-File:jtag_9.png|The Boundary-Scan register can be used to check the state of pins and internal registers (defined in the target chips BSDL file)
-File:jtag_11.png|If we provide input on TDI we can also set the state of pins and internal registers of the boundary scan, in addition to reading current state
-File:jtag_13.png|The TMS line is important for being able to switch between different registers.
-File:jtag_14.png|Hence, the reasoning behind the 4 JTAG lines
-File:jtag_16.png|Several JTAG enabled chips can be chained together on the same lines. In this example the first is set to access the Boundary Scan register, and the second is set in BYPASS mode
-</gallery>
-
 === JTAG Scanning ===
 
 [[images/jtagenum_on_router.jpg|thumb|350px|''Scanning pins on target'']] JTAG scanning tools assume that the target chip(s) are in one of two possible default states. Either the IDCODE state or BYPASS state. In the '''IDCODE state''' the chips IDCODE register will be the default register attached to the TDO pin (output). So if you were to monitor the TDO line and clock the chip (TCK) 32 times you should see a valid IDCODE on the output. In the '''BYPASS state''' the BYPASS register will be set between TDI and TDO. In this mode you can clock (TCK) into the chip (TDI) a known bit pattern and check for it on the output (TDO). The scanning tool you choose will likely attempt these possible states, or attempt to place a chip into one of these states (through use of the TMS line) with every possible pin combination you connect.<br clear=all>
@@ -229,7 +215,7 @@ If your target chip is in the BYPASS state by default finding JTAG will require 
 
 In it's most primal form JTAG provides very basic functions such as reading the IDCODE and checking the Boundary scan register. But many chips provide additional functionality including debugging code running on the chip (On Chip Debugging). If your are lucky a BSDL file (Boundary Scan Definition Language) can be found for your target which defines most of the known OCD instructions. But more often than not the instructions are not documented. In-fact it is so common that some chip analysts have mistaken hidden instructions as evidence of a hidden [http://deadhacker.com/2012/06/08/backdoor-silicon-fud/ chinese backdoor]. But there are ways, when you have time and patience, to deduce instruction functionality through educated brute force.
 
-At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of the Instruction Register to determine higher level JTAG functionality (lecture [http://media.ccc.de/browse/congress/2009/26c3-3670-en-blackbox_jtag_reverse_engineering.html video], [http://events.ccc.de/congress/2009/Fahrplan/attachments/1435_JTAG.pdf paper]/[http://cyphunk.files.wordpress.com/2010/02/blackbox-jtag-reverse-engineering-tmbinc.pdf cache]). In his case he used this to find an undocumented bus. JTAGenum provides some basic functionality for enumerating the Instruction Register. This is not a passive technique. In the source repository you will also find [http://github.com/cyphunk/JTAGenum OpenOCD scripts] to enumerate instructions.
+At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of the Instruction Register to determine higher level JTAG functionality (lecture [http://media.ccc.de/browse/congress/2009/26c3-3670-en-blackbox_jtag_reverse_engineering.html video], [http://events.ccc.de/congress/2009/Fahrplan/attachments/1435_JTAG.pdf paper] /[http://cyphunk.files.wordpress.com/2010/02/blackbox-jtag-reverse-engineering-tmbinc.pdf cache]). In his case he used this to find an undocumented bus. JTAGenum provides some basic functionality for enumerating the Instruction Register. This is not a passive technique. In the source repository you will also find [http://github.com/cyphunk/JTAGenum OpenOCD scripts] to enumerate instructions.
 
 <br>
 <br>
