@@ -156,7 +156,9 @@ the optional TRST line resets the TAP when toggled.
 
 === JTAG Scanning ===
 
-[[images/jtagenum_on_router.jpg|thumb|350px|''Scanning pins on target'']] JTAG scanning tools assume that the target chip(s) are in one of two possible default states. Either the IDCODE state or BYPASS state. In the '''IDCODE state''' the chips IDCODE register will be the default register attached to the TDO pin (output). So if you were to monitor the TDO line and clock the chip (TCK) 32 times you should see a valid IDCODE on the output. In the '''BYPASS state''' the BYPASS register will be set between TDI and TDO. In this mode you can clock (TCK) into the chip (TDI) a known bit pattern and check for it on the output (TDO). The scanning tool you choose will likely attempt these possible states, or attempt to place a chip into one of these states (through use of the TMS line) with every possible pin combination you connect.<br clear=all>
+[[images/jtagenum_on_router.jpg|thumb|350px|''Scanning pins on target'']]
+
+JTAG scanning tools assume that the target chip(s) are in one of two possible default states. Either the IDCODE state or BYPASS state. In the '''IDCODE state''' the chips IDCODE register will be the default register attached to the TDO pin (output). So if you were to monitor the TDO line and clock the chip (TCK) 32 times you should see a valid IDCODE on the output. In the '''BYPASS state''' the BYPASS register will be set between TDI and TDO. In this mode you can clock (TCK) into the chip (TDI) a known bit pattern and check for it on the output (TDO). The scanning tool you choose will likely attempt these possible states, or attempt to place a chip into one of these states (through use of the TMS line) with every possible pin combination you connect.<br clear=all>
 
 '''Scanning Tools'''
 
