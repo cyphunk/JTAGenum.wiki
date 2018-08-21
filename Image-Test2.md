@@ -1,8 +1,9 @@
-<img src="images/heckmeck 21.jpg" align=left>
 
 [[images/heckmeck 21.jpg]]
 
 [[/images/heckmeck 21.jpg]]
+
+<img src="images/heckmeck 21.jpg" align=left>
 
 [[/raw/master/images/heckmeck 21.jpg]]
 
