@@ -148,11 +148,9 @@ the optional TRST line resets the TAP when toggled.
 |-
 | <img src="images/jtag_14.png">
 | <img src="images/jtag_16.png">
-| ""
 |-
 | Hence, the reasoning behind the 4 JTAG lines
 | Several JTAG enabled chips can be chained together on the same lines. In this example the first is set to access the Boundary Scan register, and the second is set in BYPASS mode
-| ""
 |}
 
 <gallery caption="JTAG" widths="200px" heights="200px" perrow="3">
