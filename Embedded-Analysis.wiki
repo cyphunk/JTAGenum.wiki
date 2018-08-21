@@ -1,6 +1,6 @@
 * ''Update 2018-08-21: Added information about dumping NAND FLASH memory''
 
-<img src="images/heckmeck 21.jpg" align=left width=200>
+<img src="images/heckmeck 21.jpg" align=left width=100>
 
 <br>
 __TOC__
