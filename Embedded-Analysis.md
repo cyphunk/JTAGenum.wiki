@@ -2,6 +2,8 @@
 
 [[Image:Heckmeck_21.jpg|thumb|350px|''Photography of ceramics by [http://hannafuhrmann.net Hanna Fuhrmann] for [http://hekmek.squimp.com/ Hekmek exhibition] '']]
 
+[[images/heckmeck 21.jpg]]
+''Photography of ceramics by [http://hannafuhrmann.net Hanna Fuhrmann] for [http://hekmek.squimp.com/ Hekmek exhibition]
 
 This document covers embedded analysis techniques and tools. This is a resurrection of the [http://events.ccc.de/congress/2010/wiki/Embedded_Analysis Embedded Analysis] node from the 27c3 with few new techniques and observations added. Please feel free to contribute and edit religiously. The document is sectioned into finding Serial and JTAG debug interfaces which provides general techniques that may be modified to find additional interfaces, examining the aesthetics of the target for clues that indicate points to look for interfaces or how to narrow the search space and dumping memory.
 
