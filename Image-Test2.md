@@ -1,3 +1,4 @@
+<img src="images/heckmeck 21.jpg" align=left>
 
 [[images/heckmeck 21.jpg]]
 
@@ -63,6 +64,6 @@
 <img src="/images/heckmeck 21.jpg">
 
 <figure>
-<img src="images/heckmeck 21.jpg" width=200>
+<img src="images/heckmeck 21.jpg" width=200><br>
 <figcaption>Caption goes here</figcaption>
 </figure>
