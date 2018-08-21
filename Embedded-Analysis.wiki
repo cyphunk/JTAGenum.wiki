@@ -274,6 +274,7 @@ Additional clues can be found with a discerning eye toward the aesthetics of the
 
 {|
 ! colspan="3" ! '''Vias, Pad Styles'''
+|-
 | <img src="images/h_type_pad.png">
 | <img src="images/h_type_rfheat.png"
 | <img src="images/h_type_hiddenvia.png"
