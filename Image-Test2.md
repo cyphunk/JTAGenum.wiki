@@ -37,25 +37,6 @@
 [[Image:../../blob/master/images/heckmeck_21.jpg]]
 
 
-[[images/heckmeck_21.jpg]]
-
-[[/images/heckmeck_21.jpg]]
-
-[[/raw/master/images/heckmeck_21.jpg]]
-
-[[../raw/master/images/heckmeck_21.jpg]]
-
-[[../../raw/master/images/heckmeck_21.jpg]]
-
-[[blob/master/images/heckmeck_21.jpg]]
-
-[[/blob/master/images/heckmeck_21.jpg]]
-
-[[../blob/master/images/heckmeck_21.jpg]]
-
-[[../../blob/master/images/heckmeck_21.jpg]]
-
-
 ![](images/heckmeck_21.jpg)
 
 ![](/images/heckmeck_21.jpg)
