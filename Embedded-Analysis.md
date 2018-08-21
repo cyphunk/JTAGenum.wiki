@@ -1,3 +1,4 @@
+* Update 20180821: Added information about dumping NAND FLASH memory
 
 [[Image:Heckmeck_21.jpg|thumb|350px|''Photography of ceramics by [http://hannafuhrmann.net Hanna Fuhrmann] for [http://hekmek.squimp.com/ Hekmek exhibition] '']]
 
@@ -226,7 +227,7 @@ You will also need to know where the address, data and state pins are on the chi
 <br>
 == NAND ==
 
-The PS3 Wiki provides additional information on tools and options for NOR and NAND [http://www.psdevwiki.com/ps3/Hardware_flashing memory dumping]. Alternatively if your target chip is BGA packaged @cyphunk would be interested in dumping it for you if it's something he hasn't covered before.
+The Arduino based [https://github.com/cyphunk/NANDDump NANDDump] can be used to dump NAND memory. I have not had a chance yet to provide a more friendly introduction to dumping NAND but please feel free to contact me for help.
 
 <br>
 <br>
