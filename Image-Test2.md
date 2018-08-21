@@ -57,3 +57,7 @@
 
 [[https://github.com/cyphunk/JTAGenum/wiki/blob/master/images/heckmeck 21.jpg]]
 [[https://github.com/cyphunk/JTAGenum/wiki/master/images/heckmeck 21.jpg]]
+
+<img src="images/heckmeck 21.jpg">
+
+<img src="/images/heckmeck 21.jpg">
