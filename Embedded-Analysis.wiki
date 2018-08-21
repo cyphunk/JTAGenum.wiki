@@ -262,7 +262,7 @@ The Arduino based [https://github.com/cyphunk/NANDDump NANDDump] can be used to 
 
 == Pads & Connectors ==
 
-Additional clues can be found with a discerning eye toward the aesthetics of the layout and seemingly quaint elements of the target. Particular attention should be giving to the style and cluster of pads/vias/pins and markings for missing connections. For instance, pads which have slight indentations perhaps indicate that they were used in a [[Media:Bed_of_nails_tester_cs.jpg|bed of nails]] tester commonly used for automated quality assurance testing during manufacturing (component placement). If a small set of vias have solder left on them while others do not it is a indication that 1. they are related to each other 2. they are likely used for some form of testing or debugging.
+Additional clues can be found with a discerning eye toward the aesthetics of the layout and seemingly quaint elements of the target. Particular attention should be giving to the style and cluster of pads/vias/pins and markings for missing connections. For instance, pads which have slight indentations perhaps indicate that they were used in a <a href="images/bed_of_nails_tester_cs.jpg">bed of nails</a> tester commonly used for automated quality assurance testing during manufacturing (component placement). If a small set of vias have solder left on them while others do not it is a indication that 1. they are related to each other 2. they are likely used for some form of testing or debugging.
 
 {|
 ! colspan="3"| Missing connectors
