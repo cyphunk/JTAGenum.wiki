@@ -1,6 +1,7 @@
 * Update 20180821: Added information about dumping NAND FLASH memory
 
-![text](Heckmeck_21.jpg)
+[[Image:Heckmeck_21.jpg|thumb|350px|''Photography of ceramics by [http://hannafuhrmann.net Hanna Fuhrmann] for [http://hekmek.squimp.com/ Hekmek exhibition] '']]
+
 
 This document covers embedded analysis techniques and tools. This is a resurrection of the [http://events.ccc.de/congress/2010/wiki/Embedded_Analysis Embedded Analysis] node from the 27c3 with few new techniques and observations added. Please feel free to contribute and edit religiously. The document is sectioned into finding Serial and JTAG debug interfaces which provides general techniques that may be modified to find additional interfaces, examining the aesthetics of the target for clues that indicate points to look for interfaces or how to narrow the search space and dumping memory.
 
@@ -13,7 +14,7 @@ __TOC__
 = Introduction =
 <blockquote>''All non-trivial abstractions to some degree are leaky'' -- [http://www.joelonsoftware.com/articles/LeakyAbstractions.html Joel on Software]</blockquote>
 
-Joel was speaking about software development but this rule can also be applied to hardware, especially embedded, security. Consider the abstraction layers between different fields of development that go into making a single device. 
+Joel was speaking about software development but this rule can also be applied to hardware, especially embedded, security. Consider the abstraction layers between different fields of development that go into making a single device.
 
 * Chip/ASIC designers
 * PCB/layout designers
@@ -44,13 +45,13 @@ Many of the tools and techniques discussed herein use a microcontroller to commu
 <br>
 == Serial ==
 
-If you think about serial and embedded devices the first thing that comes to mind is probably a serial console on home routers. Such consoles might provide means to configure and debug the device. But serial is used for much more. You will find serial used between a baseband processor and the primary CPU to send AT modem commands. It might be used to programming the memory of a micro-controller or DSP, and much more. 
+If you think about serial and embedded devices the first thing that comes to mind is probably a serial console on home routers. Such consoles might provide means to configure and debug the device. But serial is used for much more. You will find serial used between a baseband processor and the primary CPU to send AT modem commands. It might be used to programming the memory of a micro-controller or DSP, and much more.
 
 === Serial Scanning ===
 
 [[Image:Scanning.png|right|250px]]
 
-RS232enum ([http://github.com/cyphunk/RS232enum code]) is a Arduino based program that can be used to scan and find serial on 30+ pins, vias (through-holes) and pads. First you should determine the set of pins to scan. Checking the voltage level of all possible target pins, pads and vias can help reduce the set. Serial will be commonly found at +/- 3.3v, 5v and sometimes +/- 12v. 3.3v is a very common TTL level found in embedded electronics so this characteristic in itself does not indicate serial. Connect your Arduino to the target pins and load the sketch onto your arduino and then open a serial console at 115200 buad. 
+RS232enum ([http://github.com/cyphunk/RS232enum code]) is a Arduino based program that can be used to scan and find serial on 30+ pins, vias (through-holes) and pads. First you should determine the set of pins to scan. Checking the voltage level of all possible target pins, pads and vias can help reduce the set. Serial will be commonly found at +/- 3.3v, 5v and sometimes +/- 12v. 3.3v is a very common TTL level found in embedded electronics so this characteristic in itself does not indicate serial. Connect your Arduino to the target pins and load the sketch onto your arduino and then open a serial console at 115200 buad.
 
 There are 3 basic scans that will be run:
 
@@ -140,14 +141,14 @@ File:jtag_16.png|Several JTAG enabled chips can be chained together on the same 
 '''Scanning Tools'''
 
 {| class="wikitable" style="text-align:left;"
-! Tool 
-! Links 
+! Tool
+! Links
 ! Platform
 ! Pin&nbsp;max
 ! Voltages
 ! Note
 |- style="vertical-align:top;"
-| JTAGenum 
+| JTAGenum
 | [http://github.com/cyphunk/JTAGenum code/docs]
 | Arduino
 | 13&nbsp;to&nbsp;46
@@ -161,7 +162,7 @@ File:jtag_16.png|Several JTAG enabled chips can be chained together on the same 
 | 1.2v, 1.8v, 2.5, 3.3v
 | Board is designed for this task and provides support for low voltages without requiring voltage shifters
 |- style="vertical-align:top;"
-| JTAG&nbsp;Finder 
+| JTAG&nbsp;Finder
 | [http://www.c3a.de/wiki/index.php/JTAG_Finder code/docs]
 | AVR microcontroller
 | 13&nbsp;to&nbsp;46
@@ -186,7 +187,7 @@ You can measure if a pin has a pull down by checking the level of resistance (us
 
 To find the Vref line you will want to find all the pins of your target set that are in the default HIGH state. What voltage is high? 3.3v and 1.8v are decent assumptions. As a rule of thumb though the HIGH voltage will have at least 3 pins in this state as 3 of the JTAG lines are required to be in this state. Including the Vref pin 4 in HIGH state are required. To find the Vref pin choose on pin as the Vref candidate from the set of HIGH pins and measure the resistance between it and the other pins. Do this for each candidate. Vref will be the pin where the other pins in the set hold a common resistance value to it of range between 1k to 10k.
 
-In the process of determining the Vref pin you will now also know which pins could be either TDI, TMS or TMS. Later we will use what we understand of JTAG's default states (IDCODE or BYPASS) to define them more accurately but for now lets move to finding the TCK pin. To find the TCK pin measure the resistence to ground of all pins at or near 0v during normal device operation. Ideally you will find one with a value between 1k and 10k. If not at least you have already likely thrown away many false candidates and reduced your brute force space. 
+In the process of determining the Vref pin you will now also know which pins could be either TDI, TMS or TMS. Later we will use what we understand of JTAG's default states (IDCODE or BYPASS) to define them more accurately but for now lets move to finding the TCK pin. To find the TCK pin measure the resistence to ground of all pins at or near 0v during normal device operation. Ideally you will find one with a value between 1k and 10k. If not at least you have already likely thrown away many false candidates and reduced your brute force space.
 
 To "find" JTAG now we can use a common JTAG cable and connect only the required lines based that are determined by which default TAP state (IDCODE or BYPASS) we are testing first. Assuming the chip is in the IDCODE state, meaning the IDCODE register is already attached to TDO, we only need to find the TDO line and TCK line. We assume your search resulted in only one TCK candidate line so now you can manually connect the TDO line of your JTAG cable to each of the 3 HIGH default lines from before. Connect each and execute your JTAG software (OpenOCD for ARM, MIPS targets) and attempt each line.
 
@@ -220,8 +221,8 @@ The code might need to be modified depending on the order and specifics of the s
 
 [[Image:FLASH_readtiming.png|500px]]
 
-You will also need to know where the address, data and state pins are on the chip. Likewise this is found in the datasheet. 
-  
+You will also need to know where the address, data and state pins are on the chip. Likewise this is found in the datasheet.
+
 [[Image:FLASH_pinfootprint.png|500px]]
 
 <br>
@@ -301,7 +302,7 @@ Random (''dd if=/dev/random of=random bs=1m count=4'')
 
 [[Image:Random.entropy.png|500px]]
 
-Random Ziped. Notice common zip meta data cause larger Y scale 
+Random Ziped. Notice common zip meta data cause larger Y scale
 
 [[Image:Random.zip.entropy.png|500px]]
 
@@ -338,7 +339,7 @@ Compression formats or file systems typically have static values in their header
 Or
 
    the file loaded in memory is very big so the scanning could take many time
- 
+
    offset   num  description [bits.endian.size]
    --------------------------------------------
    002818fc 67   CRC-16-CCITT poly 0x1021 [16.le rev.512]
@@ -364,4 +365,3 @@ Or
 
 
 You can use the byte offsets and slice the file (dd is your friend) and attempt to decompress or mount file systems. For example to attempt to uncompress the GZIP segment that ''may'' have been found at ''0x002e7944'': ''dd if=targetfile.raw of=targetfile.002e7944.gz bs=1 skip=$((0x002e7944))''
-
