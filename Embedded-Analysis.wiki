@@ -120,8 +120,7 @@ register or FIFO buffer. To change the register between TDI and TDO the
 TMS pin is used. The TMS pin controls the TAP. Finally
 the optional TRST line resets the TAP when toggled.
 
-{| style="caption-side:bottom; "
-|+ ''JTAG''
+{|
 | <img src="images/jtag_2.png">
 | <img src="images/jtag_3.png">
 | <img src="images/jtag_4.png">
