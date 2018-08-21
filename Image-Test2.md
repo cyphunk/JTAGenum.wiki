@@ -5,10 +5,10 @@
 
 
 
-<div style="float:left">
+<figure style="float:left">
 <img src="images/heckmeck 21.jpg" width=200><br>
 Caption goes here
-</div>
+</figure>
 
 testing
 
