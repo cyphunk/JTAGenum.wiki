@@ -24,8 +24,9 @@ Joel was speaking about software development but this rule can also be applied t
 Each might require different debug interfaces. Each also bring their own nuances and common design practices that influence the physical layout and look of the device. The aesthetics give clues as to interesting demarcation points to look at. For example consider a security specification that requires a certain secure chip be placed under a layer of epoxy. The purpose of the epoxy is to make the pins of the chip difficult to probe and to make it difficult to remove. However, in the following example you see a chip placed under epoxy but whose contacts are exposed on the bottom side of the PCB, making this measure near-moot.
 
 <br>
-{| style="caption-side:bottom; "
-|+ ''Epoxy protection top, exposed pins of chip bottom''
+{|
+! colspan="3"| Epoxy protection top, exposed pins of chip bottom
+|-
 | style="width: 10%; text-align:right;"| ''' Top '''
 | style="width: 40%; text-align:right;"| [[images/a_top_detail.jpg|x150px]]
 | style="width: 40%; text-align:left;"| [[images/a_bottom_detail.jpg|x150px]]
@@ -180,7 +181,7 @@ JTAG scanning tools assume that the target chip(s) are in one of two possible de
 | JTAGulator
 | [http://www.grandideastudio.com/portfolio/jtagulator/ code/docs]
 | Parallax
-| 21
+| 24
 | 1.2v, 1.8v, 2.5, 3.3v
 |-
 | colspan="5" | Board is designed for this task and provides support for low voltages without requiring voltage shifters
