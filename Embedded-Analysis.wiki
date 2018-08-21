@@ -122,13 +122,37 @@ the optional TRST line resets the TAP when toggled.
 
 {| style="caption-side:bottom; "
 |+ ''JTAG''
-| <img src="images/jtag_2.png" width=100>
-| <img src="images/jtag_2.png" width=100>
-| <img src="images/jtag_2.png" width=100>
+| <img src="images/jtag_2.png">
+| <img src="images/jtag_3.png">
+| <img src="images/jtag_4.png">
 |-
 | The JTAG registers and lines (pins)
 | Input line
 | Output line
+|-
+| <img src="images/jtag_5.png">
+| <img src="images/jtag_6.png">
+| <img src="images/jtag_8.png">
+|-
+| Clock line
+| State machine line
+| Provided the ID register (IDCODE) is the default on reset we only need to toggle TCK and read the output on TDO
+|-
+| <img src="images/jtag_9.png">
+| <img src="images/jtag_11.png">
+| <img src="images/jtag_13.png">
+|-
+| The Boundary-Scan register can be used to check the state of pins and internal registers (defined in the target chips BSDL file)
+| If we provide input on TDI we can also set the state of pins and internal registers of the boundary scan, in addition to reading current state
+| The TMS line is important for being able to switch between different registers.
+|-
+| <img src="images/jtag_14.png">
+| <img src="images/jtag_16.png">
+|
+|-
+| Hence, the reasoning behind the 4 JTAG lines
+| Several JTAG enabled chips can be chained together on the same lines. In this example the first is set to access the Boundary Scan register, and the second is set in BYPASS mode
+| 
 |}
 
 <gallery caption="JTAG" widths="200px" heights="200px" perrow="3">
