@@ -194,7 +194,7 @@ the optional TRST line resets the TAP when toggled.
 
 Apart from the default JTAG state requirements that help guide automated scanning, electrical requirements for the pins can be used to determine the JTAG pin layout by hand, at best, or at least help determine which pins are likely to contain JTAG allowing a reduction of the total set targeted for scanning. Therefor understanding how to find JTAG by hand can also assist in the setup for automated scanning.
 
-Certain JTAG pins must have a default HIGH or LOW state. This is important so that when nothing is happening on the bus, and the JTAG TAP state machine should be idling, that the natural electrical fluctuation of pins left floating do not confuse the state machine. For example if the TMS pin that determines the state of the JTAG TAP and the TDI and TCK pins are all floating somewhere between HIGH and LOW there is a slight chance that the chip could be inadvertently be placed into a state that interrupts the normal operation of the system. To avoid this pins are set into a default state which is facilitated using a pull up or pull down resister to the pins line (pull up means resistor connected to pin and Vcc, pull down means resistor connected to pin and ground). Nearly all specifications recommend using resistors between 1k and 10k with many found implementations using 4.7k or 10k. The common pullup/pull down recommendations are given below (based on [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0517b/Cjaeccji.html ARM] recommendations).
+Certain JTAG pins must have a default HIGH or LOW state. This is important so that when nothing is happening on the bus, and the JTAG TAP state machine should be idling, that the natural electrical fluctuation of pins left floating do not confuse the state machine. For example if the TMS pin that determines the state of the JTAG TAP and the TDI and TCK pins are all floating somewhere between HIGH and LOW there is a slight chance that the chip could be inadvertently be placed into a state that interrupts the normal operation of the system. To avoid this pins are set into a default state which is facilitated using a pull up or pull down resister to the pins line (pull up means resistor connected to pin and Vcc, pull down means resistor connected to pin and ground). Nearly all specifications recommend using resistors between 1k and 10k with many found implementations using 4.7k or 10k. The common pullup/pull down recommendations are given below. These are based on [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0517b/Cjaeccji.html ARM] recommendations and you can find additional specifications from other vendors in the <a href="#vendor-jtag-specifications">Vendor JTAG Specifications</a> Appendix.
 
 * TCK - pull down LOW (recommended)
 * TDI - pull up HIGH (recommended)
@@ -397,3 +397,10 @@ Or
 
 
 You can use the byte offsets and slice the file (dd is your friend) and attempt to decompress or mount file systems. For example to attempt to uncompress the GZIP segment that ''may'' have been found at ''0x002e7944'': ''dd if=targetfile.raw of=targetfile.002e7944.gz bs=1 skip=$((0x002e7944))''
+
+=== Vendor JTAG Specifications ===
+
+While the general specifications of electrical characteristics and basic JTAG functionality is standard between vendors there can be some variations. Here is an archive of some vendor documentation concerning JTAG.
+
+* ARM ([[documentation/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.pdf full spec pdf]] [[documentation/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.png electrical only]])
+* Freescale MC56F827xx ([[documentation/Freescale_MC56F827xx_JTAG_Eletrical_Page4.pdf full spec pdf]] [[documentation/Freescale_MC56F827xx_JTAG_Eletrical_Page4.png electrical only]])
