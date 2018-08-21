@@ -1,5 +1,6 @@
+* Update 20180821: Added information about dumping NAND FLASH memory
 
-[[Image:Heckmeck_21.jpg|thumb|350px|''Photography of ceramics by [http://hannafuhrmann.net Hanna Fuhrmann] for [http://hekmek.squimp.com/ Hekmek exhibition] '']]
+![text](Heckmeck_21.jpg)
 
 This document covers embedded analysis techniques and tools. This is a resurrection of the [http://events.ccc.de/congress/2010/wiki/Embedded_Analysis Embedded Analysis] node from the 27c3 with few new techniques and observations added. Please feel free to contribute and edit religiously. The document is sectioned into finding Serial and JTAG debug interfaces which provides general techniques that may be modified to find additional interfaces, examining the aesthetics of the target for clues that indicate points to look for interfaces or how to narrow the search space and dumping memory.
 
@@ -226,7 +227,7 @@ You will also need to know where the address, data and state pins are on the chi
 <br>
 == NAND ==
 
-The PS3 Wiki provides additional information on tools and options for NOR and NAND [http://www.psdevwiki.com/ps3/Hardware_flashing memory dumping]. Alternatively if your target chip is BGA packaged @cyphunk would be interested in dumping it for you if it's something he hasn't covered before.
+The Arduino based [https://github.com/cyphunk/NANDDump NANDDump] can be used to dump NAND memory. I have not had a chance yet to provide a more friendly introduction to dumping NAND but please feel free to contact me for help.
 
 <br>
 <br>
