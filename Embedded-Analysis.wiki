@@ -263,7 +263,7 @@ Additional clues can be found with a discerning eye toward the aesthetics of the
 {|
 | colspan="3" | ''Missing connectors''
 |-
-| <img src="images/h_rj45.ong">
+| <img src="images/h_rj45.png">
 | <img src="images/h_desoldered_top_pcb_sm.jpg">
 | <img src="images/h_sd.jpg">
 |-
