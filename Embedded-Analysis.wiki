@@ -258,18 +258,29 @@ The Arduino based [https://github.com/cyphunk/NANDDump NANDDump] can be used to 
 
 Additional clues can be found with a discerning eye toward the aesthetics of the layout and seemingly quaint elements of the target. Particular attention should be giving to the style and cluster of pads/vias/pins and markings for missing connections. For instance, pads which have slight indentations perhaps indicate that they were used in a [[Media:Bed_of_nails_tester_cs.jpg|bed of nails]] tester commonly used for automated quality assurance testing during manufacturing (component placement). If a small set of vias have solder left on them while others do not it is a indication that 1. they are related to each other 2. they are likely used for some form of testing or debugging.
 
-<gallery caption="Missing Connectors" widths="100px" heights="100px" perrow="5">
-File:H_rj45.png|RJ45 connector
-File:H_desoldered_top_pcb_sm.jpg|FLASH socket
-File:h_sd.jpg|SD slot
-</gallery>
+{|
+|+ Missing connectors
+| <img src="images/h_rj45.jpg">
+| <img src="images/h_desoldered_top_pcb_sm.jpg">
+| <img src="images/h_sd.jpg">
+|-
+| RJ45 connector
+| FLASH socket
+| SD slot
+|}
 
-<gallery caption="Vias, Pad Styles" widths="100px" heights="100px" perrow="5">
-File:H_type_pad.png|Non-ground and ground pads
-File:H_type_rfheat.png|Large cluster of ground vias typically for RF areas of PCB
-File:H_type_hiddenvia.png|Hidden vias. If you scrape away the enamel you can use them
-File:H_type_alignmentmarking.png|Alignment markings for automated placement machines
-</gallery>
+{|
+|+ Vias, Pad Styles
+| <img src="images/h_type_pad.png">
+| <img src="images/h_type_rfheat.png"
+| <img src="images/h_type_hiddenvia.png"
+| <img src="images/h_type_alignmentmarking.png"
+|-
+| Non-ground and ground pads
+| Large cluster of ground vias typically for RF areas of PCB
+| Hidden vias. If you scrape away the enamel you can use them
+| Alignment markings for automated placement machines
+|}
 
 == PCB Traces ==
 
