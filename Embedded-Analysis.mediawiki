@@ -42,7 +42,7 @@ Each might require different debug interfaces. Each brings their own nuances and
 <br>
 == Voltage Levels ==
 
-Many of the tools and techniques discussed herein use a microcontroller to communicate with a targets pins. It is important that both (microcontroller and target) use compatible voltage levels. For example, if the tool you choose is Arduino based these are typically working at 5v with some offering 3.3v. If the target interface you are searching for or the target memory chip you are dumping operates at 1.8v you will need to place voltage shifters inbetween your tool and target pins. Options for voltage compatibility are discussed in the <a href="#voltage-shifting">Voltage Appendix</a> in greater detail.
+Many of the tools and techniques discussed herein use a microcontroller to communicate with a targets pins. It is important that both (microcontroller and target) use compatible voltage levels. For example, if the tool you choose is Arduino based these are typically working at 5v with some offering 3.3v. Raspberry Pi's GPIO drive at 3.3v. If the target interface you are searching for or the target memory chip you are dumping operates at 1.8v you will need to place voltage shifters inbetween your tool and target pins. Options for voltage compatibility are discussed in the <a href="#voltage-shifting">Voltage Appendix</a> in greater detail.
 
 <br>
 == Serial ==
@@ -114,18 +114,17 @@ When an active pin(s) is found, connect to a serial cable to explore further. It
 
 [[images/jtag_onedge.jpg|thumb|200px|''JTAG on chips edge. Yes, it is possible to connect to these'']]
 
-JTAG can be used to debug running software, check the health of solder joints, check connectivity between IC's and checking or setting the state of pins on a JTAG enabled IC. JTAG IC's can be chained together so that one bus (set of pins) can be used for all of them. There are 4 pins required. TDI (input) TDO (output) TMS (state machine) TCK (clock). TDI and TMS require a pull-up resister between 1k and 10k. More commonly 4.7k is used and if you find such resistors on your board these and neighboring contact points are good places to start scanning.
+JTAG can be used to debug running software, check the health of solder joints, check connectivity between IC's and checking or setting the state of pins on a JTAG enabled IC. JTAG IC's can be chained together so that one bus (set of pins) can be used for all of them. There are 4 pins required. TDI (input) TDO (output) TMS (state machine) TCK (clock). TDI and TMS require a pull-up resistor between 1k and 10k. More commonly 4.7k is used and if you find such resistors on your board these and neighboring contact points are good places to start scanning.
 
 === How it works ===
 
 JTAG has 4 required lines. TMS, TCK, TDI, TDO. A 5th TRST is optional.
-JTAG has a state machine called the TAP. The JTAG TAP has very simple logic that controlls what "register" is
+JTAG has a state machine called the TAP. The JTAG TAP has very simple logic that controls what "register" is
 active between TDI and TDO (input/output). The JTAG spec defines that by
 default the IDCODE or BYPASS register will be between input and output.
 The TCK/clock line shifts bits out of the current register like a shift
 register or FIFO buffer. To change the register between TDI and TDO the
-TMS pin is used. The TMS pin controls the TAP. Finally
-the optional TRST line resets the TAP when toggled.
+TMS pin is used. The TMS pin controls the TAP. Finally, the optional TRST line resets the TAP when toggled.
 
 {|
 | <img src="images/jtag_2.png">
@@ -176,11 +175,11 @@ JTAG scanning tools assume that the target chip(s) are in one of two possible de
 |- style="vertical-align:top;"
 | JTAGenum
 | [http://github.com/cyphunk/JTAGenum code/docs]
-| Arduino
+| Arduino/RaspberryPi
 | 13&nbsp;to&nbsp;46
 | 5v, 3.3v
 |-
-| colspan="5" | Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46). Requires voltage shifting for 1.8v or lower targets. see <a href="#voltage-shifting">Voltage Appendix</a> for voltage level shift configurations
+| colspan="5" | Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46) or RaspberryPi (26 by default). Requires voltage shifting for 1.8v or lower targets. see <a href="#voltage-shifting">Voltage Appendix</a> for voltage level shift configurations
 |- style="vertical-align:top;"
 | JTAGulator
 | [http://www.grandideastudio.com/portfolio/jtagulator/ code/docs]
@@ -201,9 +200,9 @@ JTAG scanning tools assume that the target chip(s) are in one of two possible de
 
 === JTAG Scanning By Hand ===
 
-Apart from the default JTAG state requirements that help guide automated scanning, electrical requirements for the pins can be used to determine the JTAG pin layout by hand, at best, or at least help determine which pins are likely to contain JTAG allowing a reduction of the total set targeted for scanning. Therefor understanding how to find JTAG by hand can also assist in the setup for automated scanning.
+Apart from the default JTAG state requirements that help guide automated scanning, electrical requirements for the pins can be used to determine the JTAG pin layout by hand, at best, or at least help determine which pins are likely to contain JTAG allowing a reduction of the total set targeted for scanning. Therefore understanding how to find JTAG by hand can also assist in the setup for automated scanning.
 
-Certain JTAG pins must have a default HIGH or LOW state. This is important so that when nothing is happening on the bus, and the JTAG TAP state machine should be idling, that the natural electrical fluctuation of pins left floating do not confuse the state machine. For example if the TMS pin that determines the state of the JTAG TAP and the TDI and TCK pins are all floating somewhere between HIGH and LOW there is a slight chance that the chip could be inadvertently be placed into a state that interrupts the normal operation of the system. To avoid this pins are set into a default state which is facilitated using a pull up or pull down resister to the pins line (pull up means resistor connected to pin and Vcc, pull down means resistor connected to pin and ground). Nearly all specifications recommend using resistors between 1k and 10k with many found implementations using 4.7k or 10k. The common pullup/pull down recommendations are given below. These are based on [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0517b/Cjaeccji.html ARM] recommendations and you can find additional specifications from other vendors in the <a href="#vendor-jtag-specifications">Vendor JTAG Specifications</a> Appendix.
+Certain JTAG pins must have a default HIGH or LOW state. This is important so that when nothing is happening on the bus, and the JTAG TAP state machine should be idling, that the natural electrical fluctuation of pins left floating do not confuse the state machine. For example, if the TMS pin that determines the state of the JTAG TAP and the TDI and TCK pins are all floating somewhere between HIGH and LOW there is a slight chance that the chip could be inadvertently be placed into a state that interrupts the normal operation of the system. To avoid this pins are set into a default state which is facilitated using a pull-up or pull-down resistor to the pins line (pull up means resistor connected to pin and Vcc, pull down means resistor connected to pin and ground). Nearly all specifications recommend using resistors between 1k and 10k with many found implementations using 4.7k or 10k. The common pull-up/pull-down recommendations are given below. These are based on [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dui0517b/Cjaeccji.html ARM] recommendations and you can find additional specifications from other vendors in the <a href="#vendor-jtag-specifications">Vendor JTAG Specifications</a> Appendix.
 
 * TCK - pull down LOW (recommended)
 * TDI - pull up HIGH (recommended)
@@ -211,21 +210,21 @@ Certain JTAG pins must have a default HIGH or LOW state. This is important so th
 * TMS - pull up HIGH (required)
 * TRST (optional) - pull up HIGH (required)
 
-You can measure if a pin has a pull down by checking the level of resistance (using multimeter) between a target pin and ground. Ground is common and can be found on metallic plates over chips or even the metal of a devices case. To determine pull up resistance you will need to determine the Vcc line of the chip first. In fact you may need to find the Vcc Vref line typically found among your target JTAG set of pins. This sounds harder than it is in practice.
+You can measure if a pin has a pull down by checking the level of resistance (using a multimeter) between a target pin and ground. Ground is common and can be found on metallic plates over chips or even the metal of a device's case. To determine pull up resistance you will need to determine the Vcc line of the chip first. In fact, you may need to find the Vcc Vref line typically found among your target JTAG set of pins. This sounds harder than it is in practice.
 
-To find the Vref line you will want to find all the pins of your target set that are in the default HIGH state when the device is on. What voltage is HIGH? 3.3v and 1.8v are decent assumptions. As a rule of thumb though the HIGH voltage will have at least 3 pins in this state as 3 of the JTAG lines are required to be in this state. If the JTAG port includes a Vref pin that would mean 4 pins in HIGH state would be found. To find the Vref pin choose a pin as the Vref candidate from the set of HIGH pins and measure the resistance between it and the other pins. Do this for each candidate. Vref will be the pin where the other pins in the set hold a common resistance value to it in range between 1k to 10k.
+To find the Vref line you will want to find all the pins of your target set that are in the default HIGH state when the device is on. What voltage is HIGH? 3.3v and 1.8v are decent assumptions. As a rule of thumb though the HIGH voltage will have at least 3 pins in this state as 3 of the JTAG lines are required to be in this state. If the JTAG port includes a Vref pin that would mean 4 pins in HIGH state would be found. To find the Vref pin choose a pin as the Vref candidate from the set of HIGH pins and measure the resistance between it and the other pins. Do this for each candidate. Vref will be the pin where the other pins in the set hold a common resistance value to it in a range between 1k to 10k.
 
-In the process of determining the Vref pin you will now also know which pins could be either TDI, TMS or TMS. Later we will use what we understand of JTAG's default states (IDCODE or BYPASS) to define them more accurately but for now lets move to finding the TCK pin. To find the TCK pin measure the resistence to ground of all pins at or near 0v during normal device operation. Ideally you will find one with a value between 1k and 10k. If not at least you have already likely thrown away many false candidates and reduced your brute force space.
+In the process of determining the Vref pin you will now also know which pins could be either TDI, TMS or TMS. Later we will use what we understand of JTAG's default states (IDCODE or BYPASS) to define them more accurately but for now let's move to finding the TCK pin. To find the TCK pin measure the resistance to ground of all pins at or near 0v during normal device operation. Ideally, you will find one with a value between 1k and 10k. If not at least you have already likely thrown away many false candidates and reduced your brute force space.
 
 To "find" JTAG now we can use a common JTAG cable and connect only the required lines based that are determined by which default TAP state (IDCODE or BYPASS) we are testing first. Assuming the chip is in the IDCODE state, meaning the IDCODE register is already attached to TDO, we only need to find the TDO line and TCK line. We assume your search resulted in only one TCK candidate line so now you can manually connect the TDO line of your JTAG cable to each of the 3 HIGH default lines from before. Connect each and execute your JTAG software (OpenOCD for ARM, MIPS targets) and attempt each line.
 
-If your target chip is in the BYPASS state by default finding JTAG will require determining the TDI line in addition to the TCK and TDO lines. If we started with 4 HIGH lines and 1 LOW line, and we already determined 1 of the HIGH's to be Vref, and we know the LOW is TCK and the 3 remaining HIGH must contain TDI and TDO lines. In this scenerio you will have to try 6 different arrangements for TDI and TDO to find JTAG. You will also not be able to use common JTAG software and may need to use JTAG scanning software to send a predetermined pattern through the BYPASS register. (or, perhaps someone can whip up an OpenOCD script)
+If your target chip is in the BYPASS state by default finding JTAG will require determining the TDI line in addition to the TCK and TDO lines. If we started with 4 HIGH lines and 1 LOW line, and we already determined 1 of the HIGH's to be Vref, and we know the LOW is TCK and the 3 remaining HIGH must contain TDI and TDO lines. In this scenario you will have to try 6 different arrangements for TDI and TDO to find JTAG. You will also not be able to use common JTAG software and may need to use JTAG scanning software to send a predetermined pattern through the BYPASS register. (or, perhaps someone can whip up an OpenOCD script)
 
 === Enumerating Instructions ===
 
-In it's most primal form JTAG provides very basic functions such as reading the IDCODE and checking the Boundary scan register. But many chips provide additional functionality including debugging code running on the chip (On Chip Debugging). If your are lucky a BSDL file (Boundary Scan Definition Language) can be found for your target which defines most of the known OCD instructions. But more often than not the instructions are not documented. In-fact it is so common that some chip analysts have mistaken hidden instructions as evidence of a hidden [http://deadhacker.com/2012/06/08/backdoor-silicon-fud/ chinese backdoor]. But there are ways, when you have time and patience, to deduce instruction functionality through educated brute force.
+In it's most primal form JTAG provides very basic functions such as reading the IDCODE and checking the Boundary scan register. But many chips provide additional functionality including debugging code running on the chip (On Chip Debugging). If you are lucky a BSDL file (Boundary Scan Definition Language) can be found for your target which defines most of the known OCD instructions. But more often than not the instructions are not documented. In-fact it is so common that some chip analysts have mistaken hidden instructions as evidence of a hidden [http://deadhacker.com/2012/06/08/backdoor-silicon-fud/ chinese backdoor]. But there are ways, when you have time and patience, to deduce instruction functionality through educated brute force.
 
-At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of the Instruction Register to determine higher level JTAG functionality (lecture [http://media.ccc.de/browse/congress/2009/26c3-3670-en-blackbox_jtag_reverse_engineering.html video], [http://events.ccc.de/congress/2009/Fahrplan/attachments/1435_JTAG.pdf paper] / [http://cyphunk.files.wordpress.com/2010/02/blackbox-jtag-reverse-engineering-tmbinc.pdf cache]). In his case he used this to find an undocumented bus. JTAGenum provides some basic functionality for enumerating the Instruction Register. This is not a passive technique. In the source repository you will also find [http://github.com/cyphunk/JTAGenum OpenOCD scripts] to enumerate instructions.
+At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of the Instruction Register to determine higher level JTAG functionality (lecture [http://media.ccc.de/browse/congress/2009/26c3-3670-en-blackbox_jtag_reverse_engineering.html video], [http://events.ccc.de/congress/2009/Fahrplan/attachments/1435_JTAG.pdf paper] / [http://cyphunk.files.wordpress.com/2010/02/blackbox-jtag-reverse-engineering-tmbinc.pdf cache]). In his case he used this to find an undocumented bus. JTAGenum provides some basic functionality for enumerating the Instruction Register. This is not a passive technique. In the source repository, you will also find [http://github.com/cyphunk/JTAGenum OpenOCD scripts] to enumerate instructions.
 
 <br>
 <br>
@@ -238,9 +237,9 @@ At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of t
 <br>
 == NOR ==
 
-FLASH memory come in various forms. NAND and NOR are both common types. NOR uses a seperate address and data bus (seperate address and data pins) to access memory. The [http://github.com/cyphunk/ParallelFLASHDumper Parallel Flash Dumper code] loaded onto an arduino is used to dump the memory to the serial console at 115200 baud.
+FLASH memory come in various forms. NAND and NOR are both common types. NOR uses a separate address and data bus (separate address and data pins) to access memory. The [http://github.com/cyphunk/ParallelFLASHDumper Parallel Flash Dumper code], loaded onto an Arduino or compiled on a Raspberry Pi, is used to dump the memory to the serial console at 115200 baud.
 
-The following breadboard layout shows (made with [http://fritzing.org Fritzing], [http://github.com/cyphunk/ParallelFLASHDumper/blob/master/ParallelFLASHDumper.fz sketch/source]) an ardiuno board connected to a FLASH chip with 23 address pins and 16 data pins. Shift registers are used to take one line of the arduino and turn it into 23 address lines (serial to parallel shift registers) and take the 16 data lines and convert it back into bytes sent across another arduino line (parallel to serial shift registers). To desolder and remove a TSOP FLASH chip from your target [http://vimeo.com/11699576 see this video].
+The following breadboard layout shows (made with [http://fritzing.org Fritzing], [http://github.com/cyphunk/ParallelFLASHDumper/blob/master/ParallelFLASHDumper.fz sketch/source]) an Arduino board connected to a FLASH chip with 23 address pins and 16 data pins. The setup using a Raspberry Pi would be similar. Shift registers are used to take one line of the Arduino and turn it into 23 address lines (serial to parallel shift registers) and take the 16 data lines and convert it back into bytes sent across another Arduino line (parallel to serial shift registers). To desolder and remove a TSOP FLASH chip from your target [http://vimeo.com/11699576 see this video].
 
 [[images/ParallelFLASHDumper.fz.png|x240px]][[images/flash_dump_example.jpg|x240px]]
 
@@ -266,7 +265,7 @@ The Arduino based [https://github.com/cyphunk/NANDDump NANDDump] can be used to 
 
 == Pads & Connectors ==
 
-Additional clues can be found with a discerning eye toward the aesthetics of the layout and seemingly quaint elements of the target. Particular attention should be giving to the style and cluster of pads/vias/pins and markings for missing connections. For instance, pads which have slight indentations perhaps indicate that they were used in a <a href="images/bed_of_nails_tester_cs.jpg">bed of nails</a> tester commonly used for automated quality assurance testing during manufacturing. If a small set of vias have solder left on them while others do not it is a indication that 1. they are related to each other 2. they are likely used for some form of testing or debugging.
+Additional clues can be found with a discerning eye toward the aesthetics of the layout and seemingly quaint elements of the target. Particular attention should be given to the style and cluster of pads/vias/pins and markings for missing connections. For instance, pads which have slight indentations perhaps indicate that they were used in a <a href="images/bed_of_nails_tester_cs.jpg">bed of nails</a> tester commonly used for automated quality assurance testing during manufacturing. If a small set of vias have solder left on them while others do not it is an indication that 1. they are related to each other 2. they are likely used for some form of testing or debugging.
 
 {|
 ! colspan="3"| Missing connectors
@@ -298,7 +297,7 @@ Additional clues can be found with a discerning eye toward the aesthetics of the
 
 Traces on the PCB of the target between various components may provide clues as to the purpose of pins or pin sets. For example in [https://www.youtube.com/watch?v=9AfArfgJHsk this video tutorial] an aesthetic clue provided in the form of some pads having solder already, in addition to tracing, leads to determining the JTAG header cluster.
 
-Typically a image editor that supports layers such as Gimp are Photoshop are used. Images are taken of top and bottom of the target board and then aligned in the image editor (see video tutorial from before for detail of this process). Then traces are made on additional layers. Alternatively at the 27C3 [http://github.com/unixdj/depcb DePCB] was presented which does not help in aligning but does provide a simple way to trace and move between layers and selection of lines that help in highlighting a trace on click.
+Typically an image editor that supports layers such as Gimp or Photoshop are used. Images are taken of top and bottom of the target board and then aligned in the image editor (see video tutorial from before for detail of this process). Then traces are made on additional layers. Alternatively at the 27C3 [http://github.com/unixdj/depcb DePCB] was presented which does not help in aligning but does provide a simple way to trace and move between layers and selection of lines that help in highlighting a trace on click.
 {|
 ! top
 ! bottom
@@ -336,13 +335,13 @@ We have also had success with the relatively cheap J-Link cables which is also s
 
 == Firmware Analysis ==
 
-When you have a dump of memory, or even a firmware image, some basic techniques can help in analyzing before disassemble and code analysis.
+When you have a dump of memory or even a firmware image, some basic techniques can help in analyzing before disassemble and code analysis.
 
 === Entropy ===
 
 Entropy is the randomness of data when comparing bytes with neighboring bytes. Entropy analysis code slides a window of N bytes across the data determining how different byte B is from byte B+1. This helps in determining if your target data is compressed, encrypted or finding keys and other distinctions.
 
-The python based [https://github.com/devttys0/binwalk Binwalk] tool provides entropy graphs. Alternatively others use libdisorder to generate graphs. The following shows several entropy graphs for different types a data created using libdisorder and gnuplot. See [https://github.com/cyphunk/entropy_examples entropy_examples] for more examples and code.
+The python based [https://github.com/devttys0/binwalk Binwalk] tool provides entropy graphs. Alternatively, others use libdisorder to generate graphs. The following shows several entropy graphs for different types a data created using libdisorder and gnuplot. See [https://github.com/cyphunk/entropy_examples entropy_examples] for more examples and code.
 
 '''Examples'''
 
@@ -366,7 +365,7 @@ Note that if you have a binary image or firmware image the compressed portions, 
 
 === Signatures ===
 
-Compression formats or file systems typically have static values in their header that may be noticable in the data. Signature analysis software will search through a huge list of signatures and print offsets in your target data. [https://github.com/devttys0/binwalk Binwalk] includes signature tools and there are standalone tools such as [http://aluigi.altervista.org/mytoolz.htm Signsrch via wine] or [http://cypherpoet.com/tmp/sigscan/ sigscan osx/linux]. The output will resemble:
+Compression formats or file systems typically have static values in their header that may be noticeable in the data. Signature analysis software will search through a huge list of signatures and print offsets in your target data. [https://github.com/devttys0/binwalk Binwalk] includes signature tools and there are standalone tools such as [http://aluigi.altervista.org/mytoolz.htm Signsrch via wine] or [http://cypherpoet.com/tmp/sigscan/ sigscan osx/linux]. The output will resemble:
 
  0x00000000: ELF {
     machine: MIPS I
