@@ -313,13 +313,17 @@ Typically a image editor that supports layers such as Gimp are Photoshop are use
 
 == Voltage Shifting ==
 
-The tools you use to interface with either debug ports or memory chips will need to "speak" at a compatible voltage of the target. If you are using a homegrown micro-controller environment or a tools that already supports level shifting (such as the JTAGulator) this may not be of a concern though you will need to be sure to configure your tool for the proper voltage. If you are using an Arduino, AVR, etc, you will need to take care. For Debug interfaces check the voltages found on the target pins to get an idea of required voltages, or check the datasheet of the target chip that provides the debug interface if you have the datasheet.
+The tools you use to interface with debug ports or memory chips will need to "speak" at a compatible voltage of the target. If you are using tools that already have built-in voltage regulation support for I/O (such as the JTAGulator) this may not be of a concern. If you are using an Arduino, RaspberryPi, AVR, etc, you will need to take care. Check first the voltages across the target pins, memory or target components you intend to interface with. Get an idea of their likely minimum and maximum voltages. 
 
-When using an Arduino, for example, the vanilla boards operate at 5 volts. You can purchase various clones and version that also work at 3.3v, such as the Teensy++ which provides a location to install a voltage regulator for 3.3v. Or you could utilize a voltage regulation shield for IO's such as the the [https://github.com/dxa4481/inputProtectionShield inputProtectionShield] made by Dylan Ayrey. Alternatively you can also force an Arduino to lower voltages by supplying a 3.3v lab or battery power supply to the Arduino's power pins. Currently I have not seen any of the Arduino compatible microcontrollers that will operate below 3.3v. To reach 1.8 and lower IO voltages you will need to use a shield or voltage level shifters.
+For 3.3v and 5v targets, you can use either Arduino or RaspberryPi without modification. Some Arduino boards are switchable between 3.3v and 5v. For 1.8, 1.6 or voltages higher then 5 I'd suggest these options in order of complexity:
+
+* Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [https://www.sparkfun.com/products/12009 Sparkfun US/EU], [https://shop.pimoroni.de/ Pimoroni UK/EU], [http://www.adafruit.com/product/395 Adafruit US], and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the Vcc pin from your Arduino as the reference voltage for the HIGH side. Note: a Teensy++ and other boards that are already stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So run your board at its native voltage.
+* Build a specialized voltage regulation shield. The [https://github.com/dxa4481/inputProtectionShield inputProtectionShield] made by Dylan Ayrey was built and tested with JTAGenum.
 
 [[images/DSC06723.jpg|thumb|350px|''Voltage level shifters between target and Arduino'']]
 
-For 1.8v and lower you can use level shifters. Cheap 4 or 8 pin bidirectional shift boards can be found at [https://www.sparkfun.com/products/12009 Sparkfun] (check [http://tinkersoup.de Tinkersoup] for EU distribution), [http://www.adafruit.com/product/395 Adafruit] and others. For this arrangement you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the Vcc pin from your Arduino as the reference voltage for the HIGH side. Note: a Teensy++ and other boards that are already stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So run your board at its native voltage.
+
+
 <br clear=all>
 
 == JTAG Software and Cables ==
@@ -410,7 +414,6 @@ Or
    0027ac3d 1530 zinflate_distanceExtraBits [32.be.120]
    00277598 1626 Lucifer (outerbridge) DFLTKY [..16]
    0027216c 2257 unlzx table_three [16.le.32]
-
 
 You can use the byte offsets and slice the file (dd is your friend) and attempt to decompress or mount file systems. For example to attempt to uncompress the GZIP segment that ''may'' have been found at ''0x002e7944'': ''dd if=targetfile.raw of=targetfile.002e7944.gz bs=1 skip=$((0x002e7944))''
 
