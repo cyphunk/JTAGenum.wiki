@@ -271,11 +271,11 @@ Briefly, determine first target chip bus width, package type and pin spacing, vo
 |-
 | <img src="images/nand_partnumber_voltage.png">
 | <img src="images/nand_partnumber_package.png">
-| 
+| .
 |-
 | Voltage
 | Package type (e.g. BGA, TSOP)
-| 
+| .
 |-
 | <img src="images/nand_footprint_tsop8and16bit.png">
 | <img src="images/nand_footprint_tsopmm.png">
@@ -295,19 +295,19 @@ Briefly, determine first target chip bus width, package type and pin spacing, vo
 |-
 | <img src="images/nand_footprint_vfbga8bit.png">
 | <img src="images/nand_footprint_vfbga16bit.png">
-| 
+| .
 |-
 | BGA x8 pin map
 | BGA x16 pin map
-| 
+| .
 |-
 | <img src="images/nand_footprint_vfbgamm.png">
 | <img src="images/nand_footprint_vfbgamm_2.png">
-| 
+| .
 |-
 | BGA spacing example 1
 | BGA spacing example 2
-| 
+| .
 |}
 
 
