@@ -248,8 +248,8 @@ by the time githubs mediawiki processor gets here it seems to forget how to hand
 -->
 
 {| 
-| <a href="images/ParallelFLASHDumper.fz.png"><img src="images/ParallelFLASHDumper.fz.png"></a>
-| <img src="images/flash_dump_example.jpg">
+| <img src="images/ParallelFLASHDumper.fz.png">
+| [[images/flash_dump_example.jpg|link=images/flash_dump_example.jpg|]]
 |}
 
 
