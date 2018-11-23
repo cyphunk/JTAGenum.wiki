@@ -402,7 +402,7 @@ For breakouts...
 
 For resoldering... try it by hand. Its relaxing:
 
-[![](images/bga_reball_chipsolderprep_notes.JPG)](images/bga_reball_chipsolderprep_notes.JPG)
+<a href="images/bga_reball_chipsolderprep_notes.JPG"><img src="images/bga_reball_chipsolderprep_notes.JPG"></a>
 
 
 <br>
