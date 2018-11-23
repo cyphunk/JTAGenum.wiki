@@ -4,9 +4,7 @@
 
 # Embedded Analysis 
 <br>
-
-![alt](images/heckmeck 21.jpg)
-
+<img src="images/heckmeck 21.jpg" alt="Ceramic rendition of partial memory dump. Photography by Hanna Fuhrmann">
 <br>
 <br>
 
