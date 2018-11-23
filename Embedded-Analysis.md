@@ -71,7 +71,7 @@ This live document is intended to provide a reference on embedded device securit
 
 **License** 
 
-Except for the copyright of the ceramic photographs made by [Hanna Fuhrmann](http://hannafuhrmann.net), there is no license for this text or its content and you are welcome to contribute to, or cut+paste for any commercial or non-commercial use, with or without attribution. We only ask when we are old and poor that you some times remember us fondly. Also, if you do wish to use the ceramic photographs for something other than personal use feel free to ask ([hi-res here](https://hekmek.squimp.com/details/)). 
+Except for on copyright on the ceramic photographs made by [Hanna Fuhrmann](http://hannafuhrmann.net), there is no copyright on this text or its content and you are welcome to contribute to, or cut+paste for any commercial or non-commercial use, with or without attribution. The authors and contributors only ask that when we are old and poor that you some times remember us fondly. Also, if you do wish to use the ceramic photographs for something other than personal use feel free to ask ([hi-res here](https://hekmek.squimp.com/details/)). 
 
 <br>
 <br>
