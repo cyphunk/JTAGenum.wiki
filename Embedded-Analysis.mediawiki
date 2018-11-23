@@ -242,7 +242,10 @@ FLASH memory come in various forms. NAND and NOR are both common types. NOR uses
 
 The following breadboard layout shows (made with [http://fritzing.org Fritzing], [http://github.com/cyphunk/ParallelFLASHDumper/blob/master/ParallelFLASHDumper.fz sketch/source]) an Arduino board connected to a FLASH chip with 23 address pins and 16 data pins. The setup using a Raspberry Pi would be similar. Shift registers are used to take one line of the Arduino and turn it into 23 address lines (serial to parallel shift registers) and take the 16 data lines and convert it back into bytes sent across another Arduino line (parallel to serial shift registers). To desolder and remove a TSOP FLASH chip from your target [http://vimeo.com/11699576 see this video].
 
-[[images/ParallelFLASHDumper.fz.png|x240px]][[images/flash_dump_example.jpg|x240px]]
+<img src="images/ParallelFLASHDumper.fz.png"> <img src="images/flash_dump_example.jpg">
+
+tag
+[[images/ParallelFLASHDumper.fz.png|240px]][[images/flash_dump_example.jpg|240px]]
 
 
 The code might need to be modified depending on the order and specifics of the state pins for your target FLASH chip. The following image shows the order and state for a Spansion FLASH chip. The minimum timing specifications (tRC, tACC, etc) are not important. What is important to note is that, in this example, RESET# and WE# are pulled high first, the the address is sent, then CE# and OE# are pulled low, then data is read.
