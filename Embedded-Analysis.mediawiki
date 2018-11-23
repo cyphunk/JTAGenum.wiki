@@ -242,6 +242,10 @@ FLASH memory come in various forms. NAND and NOR are both common types. NOR uses
 
 The following breadboard layout shows (made with [http://fritzing.org Fritzing], [http://github.com/cyphunk/ParallelFLASHDumper/blob/master/ParallelFLASHDumper.fz sketch/source]) an Arduino board connected to a FLASH chip with 23 address pins and 16 data pins. The setup using a Raspberry Pi would be similar. Shift registers are used to take one line of the Arduino and turn it into 23 address lines (serial to parallel shift registers) and take the 16 data lines and convert it back into bytes sent across another Arduino line (parallel to serial shift registers). To desolder and remove a TSOP FLASH chip from your target [http://vimeo.com/11699576 see this video].
 
+<!-- 
+by the time githubs mediawiki processor gets here it seems to forget how to handle image tags with width so this will not work:
+[[images/ParallelFLASHDumper.fz.png|x240px]][[images/flash_dump_example.jpg|x240px]]
+-->
 
 {| 
 | <img src="images/ParallelFLASHDumper.fz.png"> 
@@ -255,7 +259,7 @@ The code might need to be modified depending on the order and specifics of the s
 
 You will also need to know where the address, data and state pins are on the chip. Likewise this is found in the datasheet.
 
-[[images/FLASH_pinfootprint.png|500px]]
+[[File:images/FLASH_pinfootprint.png|500px]]
 
 <br>
 == NAND ==
@@ -264,7 +268,61 @@ The Arduino based [https://github.com/cyphunk/NANDDump NANDDump] can be used to 
 
 Briefly, determine first target chip bus width, package type and pin spacing, voltage:
 
+<!-- 
+github doesn't want any more tables in this file so we have to get
+creative somehow 
 
+{|
+| <img src="images/nand_partnumber.png">
+| <img src="images/nand_partnumber_size.png">
+| <img src="images/nand_partnumber_buswidth.png">
+|-
+| Example part number information
+| Memory size
+| Bus width (8x or 16x)
+|-
+| <img src="images/nand_partnumber_voltage.png">
+| <img src="images/nand_partnumber_package.png">
+| .
+|-
+| Voltage
+| Package type (e.g. BGA, TSOP)
+| .
+|-
+| <img src="images/nand_footprint_tsop8and16bit.png">
+| <img src="images/nand_footprint_tsopmm.png">
+| <img src="images/nand_footprint_tsopmm_.png">
+|-
+| TSOP x8 x16 pin map
+| TSOP spacing diagram
+| TSOP spacing diagram
+|-
+| <img src="images/flash_redocument_2.png">
+| <img src="images/flash_redocument_3.png">
+| <img src="images/flash_redocument_4.png">
+|-
+| TSOP remap with electrical comparison
+| Electrical compare to x16
+| Electrical compare to x8
+|-
+| <img src="images/nand_footprint_vfbga8bit.png">
+| <img src="images/nand_footprint_vfbga16bit.png">
+| .
+|-
+| BGA x8 pin map
+| BGA x16 pin map
+| .
+|-
+| <img src="images/nand_footprint_vfbgamm.png">
+| <img src="images/nand_footprint_vfbgamm_2.png">
+| .
+|-
+| BGA spacing example 1
+| BGA spacing example 2
+| .
+|}
+
+-->
 
 Later upon troubleshooting code, know that you can communicate with the chip as slowly as you like. Most hardware designers want to read and write to memory as fast as possible so the timing requirement markings found in the datasheets read/write diagrams determine the maximum rates. For example the tACC marking the diagram below is 10ns which means that after sending the address the data will be ready after 10 nanoseconds. For our purposes of reading memory out, quiete slowly in comparison, we can ignore all of these timing markings.
 
