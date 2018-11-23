@@ -62,11 +62,12 @@ please ask for other purposes_
 
 
 ## Introduction
+<br>
 
 > _All non-trivial abstractions to some degree are leaky_  
 > -- [Joel on Software](http://www.joelonsoftware.com/articles/LeakyAbstractions.html)
 
-This rule generally applied in software development can also relevant to
+This rule, generally applied in software development, is also relevant to
 hardware security, especially embedded security. Consider the abstraction layers
 between different fields of development that go into making a single device.
 
@@ -171,7 +172,6 @@ your target and be sure the USB to Serial converter you are using communicates
 at this voltage.
 
 #### Serial Scanning
-<br>
 <img src="images/scanning.png">
 
 RS232enum ([code](http://github.com/cyphunk/RS232enum)) is a Arduino based
