@@ -276,6 +276,14 @@ Briefly, determine first target chip bus width, package type and pin spacing, vo
 | Voltage
 | Package type (e.g. BGA, TSOP)
 | .
+|-
+| <img src="images/nand_footprint_tsop8and16bit.png">
+| <img src="images/nand_footprint_tsopmm.png">
+| <img src="images/nand_footprint_tsopmm_.png">
+|-
+| TSOP x8 x16 pin map
+| TSOP spacing diagram
+| TSOP spacing diagram
 |}
 
 
