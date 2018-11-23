@@ -268,7 +268,7 @@ The Arduino based [https://github.com/cyphunk/NANDDump NANDDump] can be used to 
 
 Briefly, determine first target chip bus width, package type and pin spacing, voltage:
 
-    
+<!--
 image test
 <img src="images/nand_partnumber.png">
 <br>
@@ -277,6 +277,7 @@ image test with size
 <br>
 Table test:
 <table><td>test</td></table>
+-->
 
 <!-- 
 github doesn't want any more tables in this file so we have to get
@@ -331,8 +332,15 @@ creative somehow
 | BGA spacing example 2
 | .
 |}
-
 -->
+
+<table>
+<tr>
+<td><img src="images/nand_partnumber.png"></td>
+<td><img src="images/nand_partnumber_size.png"></td>
+<td><img src="images/nand_partnumber_buswidth.png"></td>
+</tr>
+</table>
 
 Later upon troubleshooting code, know that you can communicate with the chip as slowly as you like. Most hardware designers want to read and write to memory as fast as possible so the timing requirement markings found in the datasheets read/write diagrams determine the maximum rates. For example the tACC marking the diagram below is 10ns which means that after sending the address the data will be ready after 10 nanoseconds. For our purposes of reading memory out, quiete slowly in comparison, we can ignore all of these timing markings.
 
