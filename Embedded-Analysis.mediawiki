@@ -244,10 +244,9 @@ The following breadboard layout shows (made with [http://fritzing.org Fritzing],
 
 
 {| 
- |-
- | <img src="images/ParallelFLASHDumper.fz.png"> 
- | <img src="images/flash_dump_example.jpg">
- |}
+| <img src="images/ParallelFLASHDumper.fz.png"> 
+| <img src="images/flash_dump_example.jpg">
+|}
 
 
 The code might need to be modified depending on the order and specifics of the state pins for your target FLASH chip. The following image shows the order and state for a Spansion FLASH chip. The minimum timing specifications (tRC, tACC, etc) are not important. What is important to note is that, in this example, RESET# and WE# are pulled high first, the the address is sent, then CE# and OE# are pulled low, then data is read.
