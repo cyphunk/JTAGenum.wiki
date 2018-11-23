@@ -4,7 +4,9 @@
 
 # Embedded Analysis 
 <br>
-![]("images/heckmeck 21.jpg")
+
+![alt](images/heckmeck 21.jpg)
+
 <br>
 <br>
 
