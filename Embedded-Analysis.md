@@ -198,24 +198,24 @@ JTAG scanning tools assume that the target chip(s) are in one of two possible de
 **Scanning Tools**
 
 <table border=0>
-<tr><td>**Tool**</td><td>**Links**</td><td>**Platform**</td><td>**Pin&nbsp;max**</td><td>**Voltages**</td></tr>
+<tr><th>Tool</th><th>Links</th><th>Platform</th><th>Pin&nbsp;max</th><th>Voltages</th></tr>
 <tr style="background-color: #f6f8fa; color:#000;">
     <td>JTAGenum</td>
-    <td>[code/docs](http://github.com/cyphunk/JTAGenum)</td>
+    <td><a href=http://github.com/cyphunk/JTAGenum>code/docs</a></td>
     <td>C&nbsp;Arduino/RaspberryPi/X4U</td>
     <td>13&nbsp;to&nbsp;46</td>
     <td>5, 3.3v, (experimental 1.8v)</td></tr>
-    <tr><td colspan=5>Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46) or RaspberryPi (26 by default). Arduino's available in 3.3v or 5v versions. RaspberryPi 3.3v. Odroid X4U for 1.8v. Or see [Voltage Shifting](#voltage-shifting) Appendix for voltage level shift configurations</td></tr>
+    <tr><td colspan=5>Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46) or RaspberryPi (26 by default). Arduino's available in 3.3v or 5v versions. RaspberryPi 3.3v. Odroid X4U for 1.8v. Or see <a href=#voltage-shifting>Voltage Shifting</a> Appendix for voltage level shift configurations</td></tr>
 <tr style="background-color: #f6f8fa; color:#000;">
     <td>JTAGulator</td>
-    <td>[code/docs](http://www.grandideastudio.com/portfolio/jtagulator/)</td>
+    <td><a href=http://www.grandideastudio.com/portfolio/jtagulator/>code/docs</a></td>
     <td>Parallax</td>
     <td>24</td>
     <td>1.2v, 1.8v, 2.5, 3.3v</td></tr>
     <tr><td colspan=5>Board is designed for this task and provides support for low voltages without requiring voltage shifters</td></tr>
 <tr style="background-color: #f6f8fa; color:#000;">
     <td>JTAG Finder</td>
-    <td>[code/docs](http://www.c3a.de/wiki/index.php/JTAG_Finder)</td>
+    <td><a href=http://www.c3a.de/wiki/index.php/JTAG_Finder>code/docs</a></td>
     <td>AVR microcontroller</td>
     <td>13 to 46</td>
     <td>5v, 3.3v</td></tr>
@@ -292,55 +292,55 @@ The Arduino based [NANDDump](https://github.com/cyphunk/NANDDump) can be used to
 Briefly, determine first target chip bus width, package type and pin spacing, voltage:
 
 <table>
- <tr><td colspan=2>**Example details from datasheet:**</td></tr>
+ <tr><td colspan=2><b>Example details from datasheet:</b></td></tr>
  <tr>
-  <td width=50%>[<img src="images/nand_partnumber.png" width=300>](images/nand_partnumber.png)
+  <td width=50%><a href=images/nand_partnumber.png><img src=images/nand_partnumber.png width=300></a>
   Example part number information</td>
-  <td>[<img src="images/nand_partnumber_size.png" width=300>](images/nand_partnumber_size.png)
+  <td><a href=images/nand_partnumber_size.png><img src=images/nand_partnumber_size.png width=300></a>
   Memory size</td>
  </tr>
  <tr>
-  <td>[<img src="images/nand_partnumber_buswidth.png" width=300>](images/nand_partnumber_buswidth.png)
+  <td><a href=images/nand_partnumber_buswidth.png><img src=images/nand_partnumber_buswidth.png width=300></a>
   Bus width (8x or 16x)</td>
-  <td>[<img src="images/nand_partnumber_voltage.png" width=300>](images/nand_partnumber_voltage.png)
+  <td><a href=images/nand_partnumber_voltage.png><img src=images/nand_partnumber_voltage.png width=300></a>
   Voltage</td>
  </tr>
  <tr>
-  <td>[<img src="images/nand_partnumber_package.png" width=300>](images/nand_partnumber_package.png)
+  <td><a href=images/nand_partnumber_package.png><img src="images/nand_partnumber_package.png" width=300></a>
   Package type (e.g. BGA, TSOP)</td>
-  <td>[<img src="images/nand_footprint_tsop8and16bit.png" width=300>](images/nand_footprint_tsop8and16bit.png)
+  <td><a href=images/nand_footprint_tsop8and16bit.png><img src="images/nand_footprint_tsop8and16bit.png" width=300></a>
   TSOP x8 & x16 width pin map</td>
  </tr>
  <tr>
-  <td>[<img src="images/nand_footprint_tsopmm.png" width=300>](images/nand_footprint_tsopmm.png)
+  <td><a href=images/nand_footprint_tsopmm.png><img src="images/nand_footprint_tsopmm.png" width=300></a>
   TSOP spacing diagram</td>
-  <td>[<img src="images/nand_footprint_tsopmm_.png" width=300>](images/nand_footprint_tsopmm_.png)
+  <td><a href=images/nand_footprint_tsopmm_.png><img src="images/nand_footprint_tsopmm_.png" width=300></a>
   TSOP spacing diagram</td>
  </tr>
- <tr><td colspan=2>**Electrical comparison to reveal unknown pinmap**<br>NAND footprints are standard for TSOP and BGA.<br>Mapping the resistance of a pin to ground gives a map that can be compared with x8 and x16 width pinmaps to figure out the pinmap without datasheet. TSOP example shown:</td></tr>
+ <tr><td colspan=2><b>Electrical comparison to reveal unknown pinmap</b><br>NAND footprints are standard for TSOP and BGA.<br>Mapping the resistance of a pin to ground gives a map that can be compared with x8 and x16 width pinmaps to figure out the pinmap without datasheet. TSOP example shown:</td></tr>
  <tr>
-  <td>[<img src="images/flash_redocument_2.png" width=300>](images/flash_redocument_2.png)
+  <td><a href=images/flash_redocument_2.png><img src="images/flash_redocument_2.png" width=300>
   Comparison to x16 bus width does not match</td>
-  <td>[<img src="images/flash_redocument_3.png" width=300>](images/flash_redocument_3.png)
+  <td><a href=images/flash_redocument_3.png><img src="images/flash_redocument_3.png" width=300>
   Comparison to x8 bus width matches</td>
  </tr>
  <tr>
-  <td>[<img src="images/flash_redocument_4.png" width=300>](images/flash_redocument_4.png)
+  <td><a href=images/flash_redocument_4.png><img src="images/flash_redocument_4.png" width=300>
   Additionally confirmed Not Connect pins visually</td>
   <td></td>
  </tr>
- <tr><td colspan=2>**BGA datasheet examples details for standard x8 and x16 bus pinmap:**</td></tr>
+ <tr><td colspan=2><b>BGA datasheet examples details for standard x8 and x16 bus pinmap:</b></td></tr>
  <tr>
-  <td>[<img src="images/nand_footprint_vfbga8bit.png" width=300>](images/nand_footprint_vfbga8bit.png)
+  <td><a href=images/nand_footprint_vfbga8bit.png><img src="images/nand_footprint_vfbga8bit.png" width=300>
   BGA standard NAND x8 pin map</td>
-  <td>[<img src="images/nand_footprint_vfbga16bit.png" width=300>](images/nand_footprint_vfbga16bit.png)
+  <td><a href=images/nand_footprint_vfbga16bit.png><img src="images/nand_footprint_vfbga16bit.png" width=300>
   BGA standard NAND x16 pin map</td>
  </tr>
  <tr><td colspan=2>BGA example for ball spacing. Both shown here are 0.8mm. This dictates that a 0.8mm BGA breakout with a grid of at least 8 x 7 (can ignore the corner pins as the pinn map above shows those pins are not relevant for I/O)</td></tr>
  <tr>
-  <td>[<img src="images/nand_footprint_vfbgamm.png" width=300>](images/nand_footprint_vfbgamm.png)
+  <td><a href=images/nand_footprint_vfbgamm.png><img src="images/nand_footprint_vfbgamm.png" width=300>
   BGA spacing example 1</td>
-  <td>[<img src="images/nand_footprint_vfbgamm_2.png" width=300>](images/nand_footprint_vfbgamm_2.png)
+  <td><a href=images/nand_footprint_vfbgamm_2.png><img src="images/nand_footprint_vfbgamm_2.png" width=300>
   BGA spacing example 2</td>
  </tr>
 </table>
