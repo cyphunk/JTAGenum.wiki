@@ -67,7 +67,7 @@ Hardware development of devices is an iterative process and often interfaces are
 
 This live document provides a resource for how to examine an embedded device from the hardware design, exposing debug interfaces wherever they be and dumping memories where they lay, with some foray into firmware examination. 
 
-Apart from the photographs of ceramics made by [Hanna Fuhrmann](http://hannafuhrmann.net), there is no license for this text and you are welcome to contribute and cut+paste in any content. If you wish to use the ceramic photographs for something other than personal use ([high hires here](https://hekmek.squimp.com/details/)) feel free to ask. 
+Apart from the photographs of ceramics made by [Hanna Fuhrmann](http://hannafuhrmann.net), there is no license for this text or its content and you are welcome to contribute to, or cut+paste in any commercial or non-commercial way. If you wish to use the ceramic photographs for something other than personal use ([hires here](https://hekmek.squimp.com/details/)) feel free to ask. 
 
 <br>
 <br>
