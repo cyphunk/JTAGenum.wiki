@@ -319,28 +319,28 @@ Briefly, determine first target chip bus width, package type and pin spacing, vo
  </tr>
  <tr><td colspan=2><b>Electrical comparison to reveal unknown pinmap</b><br>NAND footprints are standard for TSOP and BGA.<br>Mapping the resistance of a pin to ground gives a map that can be compared with x8 and x16 width pinmaps to figure out the pinmap without datasheet. TSOP example shown:</td></tr>
  <tr>
-  <td><a href=images/flash_redocument_2.png><img src="images/flash_redocument_2.png" width=300>
+  <td><a href=images/flash_redocument_2.png><img src="images/flash_redocument_2.png" width=300></a>
   Comparison to x16 bus width does not match</td>
-  <td><a href=images/flash_redocument_3.png><img src="images/flash_redocument_3.png" width=300>
+  <td><a href=images/flash_redocument_3.png><img src="images/flash_redocument_3.png" width=300></a>
   Comparison to x8 bus width matches</td>
  </tr>
  <tr>
-  <td><a href=images/flash_redocument_4.png><img src="images/flash_redocument_4.png" width=300>
+  <td><a href=images/flash_redocument_4.png><img src="images/flash_redocument_4.png" width=300></a>
   Additionally confirmed Not Connect pins visually</td>
   <td></td>
  </tr>
  <tr><td colspan=2><b>BGA datasheet examples details for standard x8 and x16 bus pinmap:</b></td></tr>
  <tr>
-  <td><a href=images/nand_footprint_vfbga8bit.png><img src="images/nand_footprint_vfbga8bit.png" width=300>
+  <td><a href=images/nand_footprint_vfbga8bit.png><img src="images/nand_footprint_vfbga8bit.png" width=300></a>
   BGA standard NAND x8 pin map</td>
-  <td><a href=images/nand_footprint_vfbga16bit.png><img src="images/nand_footprint_vfbga16bit.png" width=300>
+  <td><a href=images/nand_footprint_vfbga16bit.png><img src="images/nand_footprint_vfbga16bit.png" width=300></a>
   BGA standard NAND x16 pin map</td>
  </tr>
  <tr><td colspan=2>BGA example for ball spacing. Both shown here are 0.8mm. This dictates that a 0.8mm BGA breakout with a grid of at least 8 x 7 (can ignore the corner pins as the pinn map above shows those pins are not relevant for I/O)</td></tr>
  <tr>
-  <td><a href=images/nand_footprint_vfbgamm.png><img src="images/nand_footprint_vfbgamm.png" width=300>
+  <td><a href=images/nand_footprint_vfbgamm.png><img src="images/nand_footprint_vfbgamm.png" width=300></a>
   BGA spacing example 1</td>
-  <td><a href=images/nand_footprint_vfbgamm_2.png><img src="images/nand_footprint_vfbgamm_2.png" width=300>
+  <td><a href=images/nand_footprint_vfbgamm_2.png><img src="images/nand_footprint_vfbgamm_2.png" width=300></a>
   BGA spacing example 2</td>
  </tr>
 </table>
