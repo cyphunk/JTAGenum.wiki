@@ -202,7 +202,7 @@ JTAG scanning tools assume that the target chip(s) are in one of two possible de
 <tr style="background-color: #f6f8fa; color:#000;">
     <td>JTAGenum</td>
     <td><a href=http://github.com/cyphunk/JTAGenum>code/docs</a></td>
-    <td>C&nbsp;Arduino/RaspberryPi/X4U</td>
+    <td>C Arduino RaspberryPi Odroid-X4U</td>
     <td>13&nbsp;to&nbsp;46</td>
     <td>5, 3.3v, (experimental 1.8v)</td></tr>
     <tr><td colspan=5>Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46) or RaspberryPi (26 by default). Arduino's available in 3.3v or 5v versions. RaspberryPi 3.3v. Odroid X4U for 1.8v. Or see <a href=#voltage-shifting>Voltage Shifting</a> Appendix for voltage level shift configurations</td></tr>
