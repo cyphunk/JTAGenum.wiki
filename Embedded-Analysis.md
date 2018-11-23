@@ -379,7 +379,7 @@ _todo: include images of common footprints for different BGA package sizes. Desc
 
 I will at some point write this up but the method for TSOP desoldering is rather simple. You can use a heat gun if you like but the simplest method is to just add gobs of solder to both sides of the chip so that when you heat up the solder one side can be lifted off the board. This process is easy to see in this video:
 
-<http://vimeo.com/11699576>
+<a href=http://vimeo.com/11699576><img src=images/tsop_desolder.png></a>
 
 Once you have the chip out of the board you will clean the solder off of the pins with solderwick and then place it into a breakout board. The breakout board you use needs to match the width of the chip and the spacing between the pins (0.5mm, 0.8mm). Here are some boards I've used:
 
