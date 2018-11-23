@@ -8,8 +8,6 @@
 <br>
 <br>
 
-<!-- TOC depthFrom:2 depthTo:6 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Introduction](#introduction)
 - [Debug Interfaces](#debug-interfaces)
 	- [Voltage Levels](#voltage-levels)
@@ -36,8 +34,6 @@
 	- [Entropy](#entropy)
 	- [Signatures](#signatures)
 - [Vendor JTAG Specifications](#vendor-jtag-specifications)
-
-<!-- /TOC -->
 
 <br>
 
