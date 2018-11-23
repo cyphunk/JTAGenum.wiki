@@ -338,53 +338,46 @@ creative somehow
 taks too long for github to render:
 <table><tr><td><img src="images/nand_partnumber.png"></td><td><img src="images/nand_partnumber_size.png"></td><td><img src="images/nand_partnumber_buswidth.png"></td></tr></table>
 -->
-[[images/nand_partnumber.png]]
-[[images/nand_partnumber_size.png]]
-[[images/nand_partnumber_buswidth.png]]
 
 Example part number information
+[[images/nand_partnumber.png]]
 Memory size
+[[images/nand_partnumber_size.png]]
 Bus width (8x or 16x)
+[[images/nand_partnumber_buswidth.png]]
 
-[[images/nand_partnumber_voltage.png]]
-[[images/nand_partnumber_package.png]]
-.
 
 Voltage
+[[images/nand_partnumber_voltage.png]]
 Package type (e.g. BGA, TSOP)
-.
-
-[[images/nand_footprint_tsop8and16bit.png]]
-[[images/nand_footprint_tsopmm.png]]
-[[images/nand_footprint_tsopmm_.png]]
+[[images/nand_partnumber_package.png]]
 
 TSOP x8 x16 pin map
+[[images/nand_footprint_tsop8and16bit.png]]
 TSOP spacing diagram
+[[images/nand_footprint_tsopmm.png]]
 TSOP spacing diagram
+[[images/nand_footprint_tsopmm_.png]]
 
-[[images/flash_redocument_2.png]]
-[[images/flash_redocument_3.png]]
-[[images/flash_redocument_4.png]]
 
 TSOP remap with electrical comparison
+[[images/flash_redocument_2.png]]
 Electrical compare to x16
+[[images/flash_redocument_3.png]]
 Electrical compare to x8
+[[images/flash_redocument_4.png]]
 
-[[images/nand_footprint_vfbga8bit.png]]
-[[images/nand_footprint_vfbga16bit.png]]
-.
+
 
 BGA x8 pin map
+[[images/nand_footprint_vfbga8bit.png]]
 BGA x16 pin map
-.
-
-[[images/nand_footprint_vfbgamm.png]]
-[[images/nand_footprint_vfbgamm_2.png]]
-.
+[[images/nand_footprint_vfbga16bit.png]]
 
 BGA spacing example 1
+[[images/nand_footprint_vfbgamm.png]]
 BGA spacing example 2
-.
+[[images/nand_footprint_vfbgamm_2.png]]
 
 
 Later upon troubleshooting code, know that you can communicate with the chip as slowly as you like. Most hardware designers want to read and write to memory as fast as possible so the timing requirement markings found in the datasheets read/write diagrams determine the maximum rates. For example the tACC marking the diagram below is 10ns which means that after sending the address the data will be ready after 10 nanoseconds. For our purposes of reading memory out, quiete slowly in comparison, we can ignore all of these timing markings.
