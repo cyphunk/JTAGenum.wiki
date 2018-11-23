@@ -67,7 +67,7 @@ Apart from a interface left mistakingly exposed in the design some interfaces ar
 
 I digress.
 
-This live document is intended to provide a reference on embedded device security analysis, from the hardware design, exposing debug interfaces wherever they be and dumping memories where they lay, with some foray into firmware examination. 
+This is aliving document intended to provide a reference on embedded device security analysis, from the hardware design, exposing debug interfaces wherever they be and dumping memories where they lay, with some foray into firmware examination. 
 
 **License** 
 
@@ -270,9 +270,17 @@ At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of t
 <br>
 <img src="images/_MG_9597.jpg">
 
+FLASH memory come in various forms. NOR, NAND and eMMC are common types. Each come in TSOP or BGA packaging.
+
+- NOR is simple and has seperate pins where address is supplied and pins where data comes out. The pincount can be up to 46 pins. The pin map can different between chip vendor.
+- NAND has 8 or 16 pins that both address input and data output are multiplexed accross using a protocol. The pinmaps for both BGA and TSOP are pretty standard accross vendors.
+- eMMC is basically NAND inside but includes a controller results in the interface operating like an SD card with 4 to 11 pins required. The BGA pinmap is standard accross vendors depending on the BGA package size.
+
+The process of dumping memory will involve removing the chip from the board, except some cases for eMMC where you can dump in place (aka ISP). When removing the chip you will place it in a breakout board in order to connect to a reader. All of this will be covered in the following sections.
+
 ### NOR
 
-FLASH memory come in various forms. NAND and NOR are both common types. NOR uses a separate address and data bus (separate address and data pins) to access memory. The [Parallel Flash Dumper code](http://github.com/cyphunk/ParallelFLASHDumper), loaded onto an Arduino or compiled on a Raspberry Pi, is used to dump the memory to the serial console at 115200 baud.
+ NOR uses a separate address and data bus (separate address and data pins) to access memory. The [Parallel Flash Dumper code](http://github.com/cyphunk/ParallelFLASHDumper), loaded onto an Arduino or compiled on a Raspberry Pi, is used to dump the memory to the serial console at 115200 baud.
 
 The following breadboard layout shows (made with [Fritzing](http://fritzing.org), [sketch/source](http://github.com/cyphunk/ParallelFLASHDumper/blob/master/ParallelFLASHDumper.fz)) an Arduino board connected to a FLASH chip with 23 address pins and 16 data pins. The setup using a Raspberry Pi would be similar. Shift registers are used to take one line of the Arduino and turn it into 23 address lines (serial to parallel shift registers) and take the 16 data lines and convert it back into bytes sent across another Arduino line (parallel to serial shift registers). To desolder and remove a TSOP FLASH chip from your target [see this video](http://vimeo.com/11699576).
 
@@ -354,6 +362,40 @@ Later when troubleshooting code, know that you can communicate with the chip as 
 ![](images/FLASH_readtiming.png)
 
 To be certain this assumption is correct, quickly look over the timing specification table in the datasheet (that clarifies what "tACC" means) and confirm that all values specify the minimum amount of time to wait, and that none specify a maximum time.
+
+### eMMC/eMCP
+
+Increasingly more devices are using eMMC memory. This is basically NAND memory with the memory controller integrated into the chip. eMMC can be thought of as an SD card as they share protocol and required pins. eMCP is similar but this adds RAM as well with its own pins for RAM which can be ignored.
+
+_todo: include images of common footprints for different BGA package sizes. Describe how to use an SD card, SD reader and tools such as riffbox._
+
+### Desolder and breakout
+
+#### TSOP
+
+I will at some point write this up but the method for TSOP desoldering is rather simple. You can use a heat gun if you like but the simplest method is to just add gobs of solder to both sides of the chip so that when you heat up the solder one side can be lifted off the board. This process is easy to see in this video:
+
+<http://vimeo.com/11699576>
+
+Once you have the chip out of the board you will clean the solder off of the pins with solderwick and then place it into a breakout board. The breakout board you use needs to match the width of the chip and the spacing between the pins (0.5mm, 0.8mm). Here are some boards I've used:
+
+- [Conrad](https://www.conrad.de/de/conrad-components-su520911-smd-adapter-epoxyd-l-x-b-725-mm-x-725-mm-35-m-rastermass-040-mm-050-mm-050-mm-065-531413.html) SMD-Adapter multiboard 0.40 0.50 0.50 0.65 0.80 1.27 mm. Also search for "pcb smd"
+- [Distrelec](https://www.distrelec.de/search?q=prototyping+board) "Prototyping Boards" of various sizes
+- [microcontrollershop](https://microcontrollershop.com/default.php?cPath=455_458) boards of various sizes
+- [Reichelt](https://www.reichelt.com/de/de/de/en/smd-laborkarte-epoxyd-smd-tsop-i-ii-re-900-p34781.html?r=1) "SMD-Laborkarte" "SMD-TSOP" 0.4mm 0.5 0.65 0.8 1.27 multiadapter also see their whole list of [Laborkarte SMD-Adapter](https://www.reichelt.com/de/de/Laborkarten/2/index.html?ACTION=2&LA=3&GROUP=C94&GROUPID=7787&START=0&OFFSET=16&SHOW=1) boards
+
+An exhaustive list of alternative options and methods can be found in this older document [MemoryBreakouts.pdf](documents/MemoryBreakouts.pdf)
+
+#### BGA
+
+For this use a hot hair station, re-work statoin or IR rework station. For best results include a hot plate that warms the PCB first.
+
+More exhaustive instructions to come. Please write for details. There is a mountain of strait forward tutorial videos that simply have not been fully edited yet.
+
+For breakouts...
+
+For resoldering... try it by hand. Its relaxing:
+
 
 <br>
 <br>
