@@ -248,7 +248,7 @@ by the time githubs mediawiki processor gets here it seems to forget how to hand
 -->
 
 {| 
-| <img src="images/ParallelFLASHDumper.fz.png"> 
+| <a href="images/ParallelFLASHDumper.fz.png"><img src="images/ParallelFLASHDumper.fz.png"></a>
 | <img src="images/flash_dump_example.jpg">
 |}
 
@@ -259,7 +259,7 @@ The code might need to be modified depending on the order and specifics of the s
 
 You will also need to know where the address, data and state pins are on the chip. Likewise this is found in the datasheet.
 
-[[File:images/FLASH_pinfootprint.png|500px]]
+[[images/FLASH_pinfootprint.png|500px]]
 
 <br>
 == NAND ==
