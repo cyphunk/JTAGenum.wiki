@@ -4,7 +4,7 @@
 
 # Embedded Analysis 
 <br>
-![](images/heckmeck 21.jpg "Ceramic rendition of partial memory dump. Photography by Hanna Fuhrmann")
+![Ceramic rendition of partial memory dump. Photography by Hanna Fuhrmann](images/heckmeck 21.jpg)
 <br>
 <br>
 
