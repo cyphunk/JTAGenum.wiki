@@ -4,7 +4,7 @@
 
 # Embedded Analysis 
 <br>
-<img src="images/heckmeck 21.jpg" alt="Ceramic rendition of partial memory dump. Photography by Hanna Fuhrmann">
+<a href="https://hekmek.squimp.com/details/"><img src="images/heckmeck 21.jpg" alt="Ceramic rendition of partial memory dump. Photography by Hanna Fuhrmann"></a>
 <br>
 <br>
 
@@ -76,7 +76,7 @@ Apart from the photographs of ceramics made by [Hanna Fuhrmann](http://hannafuhr
 
 ## Debug Interfaces
 <br>
-![](images/_MG_8990.jpg)
+<a href="https://hekmek.squimp.com/details/"><img src="images/_MG_8990.jpg"></a>
 
 ### Voltage Levels
 
@@ -94,7 +94,7 @@ When looking for Serial manually you will usually want to first see if there is 
 
 #### Serial Scanning
 <br>
-![](images/scanning.png)
+<img src="images/scanning.png">
 
 RS232enum ([code](http://github.com/cyphunk/RS232enum)) is a Arduino based program that can be used to scan and find serial on 30+ pins, vias (through-holes) and pads. First you should determine the set of pins to scan. Checking the voltage level of all possible target pins, pads and vias can help reduce the set. Serial will be commonly found at +/- 3.3v, 5v and sometimes +/- 12v Vcc. 3.3v is a very common TTL level found in embedded electronics so this characteristic in itself does not indicate serial. To scan the pins you will connect an arduino with the RS232enum sketch to the target set of pins so make sure your Arduino I/O supports the same voltage as your target pins (see [Voltage Shifting](#voltage-shifting) Appendix). Connect your Arduino to the target pins and load the sketch onto your arduino and then open a serial console at 115200 buad.
 
@@ -164,7 +164,7 @@ When an active pin(s) is found, connect a serial cable to explore further. It is
 
 ### JTAG
 <br>
-![](images/jtag_onedge.jpg)
+<img src="images/jtag_onedge.jpg">
 
 JTAG can be used to debug running software, check the health of solder joints, check connectivity between IC's and checking or setting the state of pins on a JTAG enabled IC. JTAG IC's can be chained together so that one bus (set of pins) can be used for all of them. There are 4 pins required. TDI (input) TDO (output) TMS (state machine) TCK (clock). TDI and TMS require a pull-up resistor between 1k and 10k. More commonly 4.7k is used and if you find such resistors on your board these and neighboring contact points are good places to start scanning.
 
@@ -190,7 +190,7 @@ TMS pin is used. The TMS pin controls the TAP. Finally, the optional TRST line r
 
 #### JTAG Scanning
 <br>
-![](images/jtagenum_on_router.jpg "Scanning pins on target")
+<img src="images/jtagenum_on_router.jpg" alt="Scanning pins on target">
 
 JTAG scanning tools assume that the target chip(s) are in one of two possible default states. Either the IDCODE state or BYPASS state. In the ``IDCODE`` state the chips IDCODE register will be the default register attached to the TDO pin (output). So if you were to monitor the TDO line and clock the chip (TCK) 32 times you should see a valid IDCODE on the output. In the ``BYPASS`` state the BYPASS register will be set between TDI and TDO. In this mode you can clock (TCK) into the chip (TDI) a known bit pattern and check for it on the output (TDO). The scanning tool you choose will likely attempt these possible states, or attempt to place a chip into one of these states (through use of the TMS line) with every possible pin combination you connect.
 
@@ -264,7 +264,7 @@ At the 26c3 Felix Domke "tmbinc" describe how to use telepathic examination of t
 
 ## FLASH Dumping
 <br>
-![](images/_MG_9597.jpg)
+<img src="images/_MG_9597.jpg">
 
 ### NOR
 
@@ -273,8 +273,8 @@ FLASH memory come in various forms. NAND and NOR are both common types. NOR uses
 The following breadboard layout shows (made with [Fritzing](http://fritzing.org), [sketch/source](http://github.com/cyphunk/ParallelFLASHDumper/blob/master/ParallelFLASHDumper.fz)) an Arduino board connected to a FLASH chip with 23 address pins and 16 data pins. The setup using a Raspberry Pi would be similar. Shift registers are used to take one line of the Arduino and turn it into 23 address lines (serial to parallel shift registers) and take the 16 data lines and convert it back into bytes sent across another Arduino line (parallel to serial shift registers). To desolder and remove a TSOP FLASH chip from your target [see this video](http://vimeo.com/11699576).
 
 <table>
-<td>[![](images/ParallelFLASHDumper.fz.png)](images/ParallelFLASHDumper.fz.png)</td>
-<td>[![](images/flash_dump_example.jpg)](images/flash_dump_example.jpg)</td>
+<td><a href=images/ParallelFLASHDumper.fz.png><img src=images/ParallelFLASHDumper.fz.png></a></td>
+<td><a href=images/flash_dump_example.jpg><img src=images/flash_dump_example.jpg></a></td>
 </table>
 
 The code might need to be modified depending on the order and specifics of the state pins for your target FLASH chip. The following image shows the order and state for a Spansion FLASH chip. The minimum timing specifications (tRC, tACC, etc) are not important. What is important to note is that, in this example, RESET# and WE# are pulled high first, the the address is sent, then CE# and OE# are pulled low, then data is read.
