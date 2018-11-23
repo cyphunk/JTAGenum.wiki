@@ -299,7 +299,7 @@ You will also need to know where the address, data and state pins are on the chi
 
 ### NAND
 
-The Arduino based [NANDDump](https://github.com/cyphunk/NANDDump) can be used to dump NAND memory. I have not had a chance yet to provide a more friendly introduction to dumping NAND but please feel free to contact me for help.
+Unlike NOR where address and data have different pin sets, NAND has either 8 or 16 pins that both address and data share. To multiplex these pins the standard ONFI NAND protocl is utilized. The Arduino based [NANDDump](https://github.com/cyphunk/NANDDump) can be used to dump NAND memory. I have not had a chance yet to provide a more friendly introduction to dumping NAND but please feel free to contact me for help.
 
 Briefly, determine first target chip bus width, package type and pin spacing, voltage:
 
@@ -388,13 +388,17 @@ An exhaustive list of alternative options and methods can be found in this older
 
 #### BGA
 
-For this use a hot hair station, re-work statoin or IR rework station. For best results include a hot plate that warms the PCB first.
+A BGA chip can be extracted with a heat gun, hot air station, rework station or IR rework station. Heat is applied to the loction of the chip until the chip can be tapped out of place. To reduce the likelyhood that a trace is pulled from the PCB in the process or the target chip is destroyed a station with a preheat plate can be used to preheat the PCB just below the point of melting solder and then use a heat gun to then melt the solder.
+
+The chip then is placed in a breakout board compatible with the physical properties of the chip. E.g if the targets chip has pads that are 0.8mm spaced apart then a breakout board with this spacing should be aquired. The breakout board should also support the footprint of the target chip. E.g. for a NAND chip that is 11 x 9 pins it may be that only the center 8x6 are actually required, and a breakout board with proper spacing and grid array should be used. 
 
 More exhaustive instructions to come. Please write for details. There is a mountain of strait forward tutorial videos that simply have not been fully edited yet.
 
 For breakouts...
 
 For resoldering... try it by hand. Its relaxing:
+
+[![](images/bga_reball_chipsolderprep_notes.JPG)](images/bga_reball_chipsolderprep_notes.JPG)
 
 
 <br>
@@ -452,7 +456,7 @@ The tools you use to interface with debug ports or memory chips will need to "sp
 For 3.3v and 5v targets, you can use either Arduino or RaspberryPi without modification. Some Arduino boards are switchable between 3.3v and 5v. For 1.8, 1.6 or voltages higher then 5 I'd suggest these options in order of complexity:
 
 - Build a specialized voltage regulation shield. The [inputProtectionShield](https://github.com/dxa4481/inputProtectionShield) made by Dylan Ayrey was built and tested with JTAGenum.
-- Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009), [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit US](http://www.adafruit.com/product/395), and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the Vcc pin from your Arduino as the reference voltage for the HIGH side. Note: a Teensy++ and other boards that are already stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So run your board at its native voltage.  
+- Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009), [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit US](http://www.adafruit.com/product/395), and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the Vcc pin from your Arduino as the reference voltage for the HIGH side. For a reference voltage you can use a cheap lab power supply or any other device that supplies the same voltage with enough amp (500mAh should suffice.) Note: a Teensy++ and other boards that have been modified and stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So you may need to run your board at its native voltage.  
 [<img src="images/DSC06723.jpg" width=350>](images/DSC06723.jpg)
 
 ### JTAG Software and Cables
