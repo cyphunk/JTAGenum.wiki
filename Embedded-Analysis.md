@@ -1,10 +1,12 @@
-- _Update 2018-11-23: Added additional NAND details_
-- _Update 2018-08-27: Added information about RaspberryPi JTAGenum support and minor clarifications_
-- _Update 2018-08-21: Added information about dumping NAND FLASH memory and vendor specific JTAG documents_
+-   _Update 2018-11-23: Added additional NAND details_
+-   _Update 2018-08-27: Added information about RaspberryPi JTAGenum support and minor clarifications_
+-   _Update 2018-08-21: Added information about dumping NAND FLASH memory and vendor specific JTAG documents_
 
 # Embedded Analysis 
 <br>
-<a href="https://hekmek.squimp.com/details/"><img src="images/heckmeck 21.jpg" alt="Ceramic rendition of partial memory dump. Photography by Hanna Fuhrmann"></a>
+<a href="https://hekmek.squimp.com/details/">
+<img src="images/heckmeck 21.jpg" alt="Ceramic rendition of
+partial memory dump. Photography by Hanna Fuhrmann"></a>
 <br>
 <br>
 
@@ -67,9 +69,9 @@ This rule, generally applied in software development, is also relevant to
 hardware security, especially embedded security. Consider the abstraction layers
 between different fields of development that go into making a single device.
 
-- Chip/ASIC designers
-- PCB/layout designers
-- Embedded software developers
+-   Chip/ASIC designers
+-   PCB/layout designers
+-   Embedded software developers
 
 Each field may require different debug interfaces. Each bring their own nuances
 and common design practices that influence the physical layout and look of the
@@ -359,11 +361,11 @@ are given below. These are based on
 recommendations and you can find additional specifications from other vendors in
 the [Vendor JTAG Specifications](#vendor-jtag-specifications) Appendix.
 
-- TCK - pull down LOW (recommended)
-- TDI - pull up HIGH (recommended)
-- TDO - pull up HIGH (recommended)
-- TMS - pull up HIGH (required)
-- TRST (optional) - pull up HIGH (required)
+-   TCK - pull down LOW (recommended)
+-   TDI - pull up HIGH (recommended)
+-   TDO - pull up HIGH (recommended)
+-   TMS - pull up HIGH (required)
+-   TRST (optional) - pull up HIGH (required)
 
 You can measure if a pin has a pull down by checking the level of resistance
 (using a multimeter) between a target pin and ground. Ground is common and can
@@ -445,15 +447,15 @@ scripts](http://github.com/cyphunk/JTAGenum) to enumerate instructions.
 FLASH memory come in various forms. NOR, NAND and eMMC are common types. Each
 come in TSOP or BGA packaging.
 
-- NOR is simple and has separate pins where address is supplied and pins where 
-  data comes out. The pin count can be up to 46 pins. The pin map can different 
+-   NOR is simple and has separate pins where address is supplied and pins where 
+    data comes out. The pin count can be up to 46 pins. The pin map can different 
   between chip vendor.
-- NAND has 8 or 16 pins that both address input and data output are multiplexed 
-  across using a protocol. The pin maps for both BGA and TSOP are pretty 
-  standard across vendors.
-- eMMC is basically NAND inside but includes a controller results in the 
-  interface operating like an SD card with 4 to 11 pins required. The BGA pin 
-  map is standard across vendors depending on the BGA package size.
+-   NAND has 8 or 16 pins that both address input and data output are multiplexed 
+    across using a protocol. The pin maps for both BGA and TSOP are pretty 
+    standard across vendors.
+-   eMMC is basically NAND inside but includes a controller results in the 
+    interface operating like an SD card with 4 to 11 pins required. The BGA pin 
+    map is standard across vendors depending on the BGA package size.
 
 The process of dumping memory will involve removing the chip from the board,
 except some cases for eMMC where you can dump in place (aka ISP). When removing
@@ -606,10 +608,10 @@ pins with solder wick and then place it into a breakout board. The breakout boar
 you use needs to match the width of the chip and the spacing between the pins
 (0.5mm, 0.8mm). Here are some boards I've used:
 
-- [Conrad](https://www.conrad.de/de/conrad-components-su520911-smd-adapter-epoxyd-l-x-b-725-mm-x-725-mm-35-m-rastermass-040-mm-050-mm-050-mm-065-531413.html) SMD-Adapter multiboard 0.40 0.50 0.50 0.65 0.80 1.27 mm. Also search for "pcb smd"
-- [Distrelec](https://www.distrelec.de/search?q=prototyping+board) "Prototyping Boards" of various sizes
-- [microcontrollershop](https://microcontrollershop.com/default.php?cPath=455_458) boards of various sizes
-- [Reichelt](https://www.reichelt.com/de/de/de/en/smd-laborkarte-epoxyd-smd-tsop-i-ii-re-900-p34781.html?r=1) "SMD-Laborkarte" "SMD-TSOP" 0.4mm 0.5 0.65 0.8 1.27 multiadapter also see their whole list of [Laborkarte SMD-Adapter](https://www.reichelt.com/de/de/Laborkarten/2/index.html?ACTION=2&LA=3&GROUP=C94&GROUPID=7787&START=0&OFFSET=16&SHOW=1) boards
+-   [Conrad](https://www.conrad.de/de/conrad-components-su520911-smd-adapter-epoxyd-l-x-b-725-mm-x-725-mm-35-m-rastermass-040-mm-050-mm-050-mm-065-531413.html) SMD-Adapter multiboard 0.40 0.50 0.50 0.65 0.80 1.27 mm. Also search for "pcb smd"
+-   [Distrelec](https://www.distrelec.de/search?q=prototyping+board) "Prototyping Boards" of various sizes
+-   [microcontrollershop](https://microcontrollershop.com/default.php?cPath=455_458) boards of various sizes
+-   [Reichelt](https://www.reichelt.com/de/de/de/en/smd-laborkarte-epoxyd-smd-tsop-i-ii-re-900-p34781.html?r=1) "SMD-Laborkarte" "SMD-TSOP" 0.4mm 0.5 0.65 0.8 1.27 multiadapter also see their whole list of [Laborkarte SMD-Adapter](https://www.reichelt.com/de/de/Laborkarten/2/index.html?ACTION=2&LA=3&GROUP=C94&GROUPID=7787&START=0&OFFSET=16&SHOW=1) boards
 
 An exhaustive list of alternative options and methods can be found in this older
 document [MemoryBreakouts.pdf](documents/MemoryBreakouts.pdf)
@@ -720,8 +722,8 @@ For 3.3v and 5v targets, you can use either Arduino or RaspberryPi without
 modification. Some Arduino boards are switchable between 3.3v and 5v. For 1.8,
 1.6 or voltages higher then 5 I'd suggest these options in order of complexity:
 
-- Build a specialized voltage regulation shield. The [inputProtectionShield](https://github.com/dxa4481/inputProtectionShield) made by Dylan Ayrey was built and tested with JTAGenum.
-- Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009), [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit US](http://www.adafruit.com/product/395), and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the VCC pin from your Arduino as the reference voltage for the HIGH side. For a reference voltage you can use a cheap lab power supply or any other device that supplies the same voltage with enough amp (500mAh should suffice.) Note: a Teensy++ and other boards that have been modified and stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So you may need to run your board at its native voltage.  
+-   Build a specialized voltage regulation shield. The [inputProtectionShield](https://github.com/dxa4481/inputProtectionShield) made by Dylan Ayrey was built and tested with JTAGenum.
+-   Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009), [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit US](http://www.adafruit.com/product/395), and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the VCC pin from your Arduino as the reference voltage for the HIGH side. For a reference voltage you can use a cheap lab power supply or any other device that supplies the same voltage with enough amp (500mAh should suffice.) Note: a Teensy++ and other boards that have been modified and stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So you may need to run your board at its native voltage.  
 [<img src="images/DSC06723.jpg" width=350>](images/DSC06723.jpg)
 
 ### JTAG Software and Cables
@@ -848,5 +850,5 @@ While the general specifications of electrical characteristics and basic JTAG
 functionality is standard between vendors there can be some variations. Here is
 an archive of some vendor documentation concerning JTAG.
 
-- ARM ([full spec pdf](documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.pdf),  [electrical only](documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.png))
-- Freescale MC56F827xx ([full spec pdf](documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.pdf),  [electrical only](documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.png))
+-   ARM ([full spec pdf](documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.pdf),  [electrical only](documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.png))
+-   Freescale MC56F827xx ([full spec pdf](documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.pdf),  [electrical only](documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.png))
