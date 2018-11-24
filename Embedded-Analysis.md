@@ -598,7 +598,7 @@ simple. You can use a heat gun if you like but the simplest method is to just
 add gobs of solder to both sides of the chip so that when you heat up the solder
 one side can be lifted off the board. This process is easy to see in this video:
 
-<a href=http://vimeo.com/11699576 height=200><img src=images/tsop_desolder.png> http://vimeo.com/11699576</a>
+<a href=http://vimeo.com/11699576><img src=images/tsop_desolder.png  width=400> http://vimeo.com/11699576</a>
 
 Once you have the chip out of the board you will clean the solder off of the
 pins with solder wick and then place it into a breakout board. The breakout board
@@ -660,19 +660,19 @@ not it is an indication that 1. they are related to each other 2. they are
 likely used for some form of testing or debugging.
 
 <table><tr><th colspan=3>Missing connectors</th></tr>
-<tr><td><img src="images/h_rj45.png"></td>
-<td><img src="images/h_desoldered_top_pcb_sm.jpg"></td>
-<td><img src="images/h_sd.jpg"></td></tr>
+<tr><td><a href=imsages/h_rj45.png><img src="images/h_rj45.png"></a></td>
+<td><a href=images/h_desoldered_top_pcb_sm.jpg><img src="images/h_desoldered_top_pcb_sm.jpg" width=200></a></td>
+<td><a href=images/h_sd.jpg><img src="images/h_sd.jpg"></a></td></tr>
 <tr><td>RJ45 connector</td>
 <td>FLASH socket</td>
 <td>SD slot</td></tr>
 </table>
 
 <table><tr><th colspan=4>Vias, Pad Styles</th></tr>
-<tr><td><img src="images/h_type_pad.png"></td>
-<td><img src="images/h_type_rfheat.png"></td>
-<td><img src="images/h_type_hiddenvia.png"></td>
-<td><img src="images/h_type_alignmentmarking.png"></td></tr>
+<tr><td><a href=images/h_type_pad.png><img src="images/h_type_pad.png"></a></td>
+<td><a href=images/h_type_rfheat.png><img src="images/h_type_rfheat.png"></a></td>
+<td><a href=images/h_type_hiddenvia.png><img src="images/h_type_hiddenvia.png"></a></td>
+<td><a href=images/h_type_alignmentmarking.png><img src="images/h_type_alignmentmarking.png"></a></td></tr>
 <tr><td>Non-ground and ground pads</td>
 <td>Large cluster of ground vias typically for RF areas of PCB</td>
 <td>Hidden vias. If you scrape away the enamel you can use them</td>
