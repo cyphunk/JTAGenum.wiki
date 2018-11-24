@@ -85,7 +85,7 @@ of the PCB, making this measure near-moot.
 |:----------------------------:|:-------------------------------:|
 |            _top_             |            _bottom_             | 
 
-Apart from a interface left mistakingly exposed in the design some interfaces
+Apart from a interface left mistakenly exposed in the design some interfaces
 are left intentionally for failure analysis when a broken devices returns from
 the field. These many interfaces might remain in the board design until some
 time has past, in the order of years. In the best case debug interfaces, pads,
@@ -151,11 +151,11 @@ AT modem commands. It might be used to programming the memory of a
 micro-controller or DSP, and much more.
 
 Often when a serial console is intentionally left on the target board you will
-find it on 4 pins or pads found next to each other in a row (Gnd, RX, TX, Vcc).
+find it on 4 pins or pads found next to each other in a row (Gnd, RX, TX, VCC).
 There is likely no surer way to excite a security analyst that including 4
-contact points in one row on a board. Both RX and TX pins in HIGH Vcc when left
+contact points in one row on a board. Both RX and TX pins in HIGH VCC when left
 idling. The reverse is true, in the less common inverted Serial mode, with both
-being in LOW Vcc (0v).
+being in LOW VCC (0v).
 
 When looking for Serial manually you will usually want to first see if there is
 an active serial console where information may be printed during boot. Checking
@@ -175,12 +175,12 @@ program that can be used to scan and find serial on 30+ pins, vias
 (through-holes) and pads. First you should determine the set of pins to scan.
 Checking the voltage level of all possible target pins, pads and vias can help
 reduce the set. Serial will be commonly found at +/- 3.3v, 5v and sometimes +/-
-12v Vcc. 3.3v is a very common TTL level found in embedded electronics so this
+12v VCC. 3.3v is a very common TTL level found in embedded electronics so this
 characteristic in itself does not indicate serial. To scan the pins you will
-connect an arduino with the RS232enum sketch to the target set of pins so make
+connect an Arduino with the RS232enum sketch to the target set of pins so make
 sure your Arduino I/O supports the same voltage as your target pins (see
 [Voltage Shifting](#voltage-shifting) Appendix). Connect your Arduino to the
-target pins and load the sketch onto your arduino and then open a serial console
+target pins and load the sketch onto your Arduino and then open a serial console
 at 115200 buad.
 
 There are 3 basic scans that will be run:
@@ -198,8 +198,8 @@ below shows activity but not enough to indicate serial:
 
 **Active Parallel**
 
-For each pin the code will choose one as candidate TX pin and send a wakeup
-signal (such as a carriage return ``0x0A`` ``\n``) at various baudrates. Pins
+For each pin the code will choose one as candidate TX pin and send a wake-up
+signal (such as a carriage return ``0x0A`` ``\n``) at various baud rates. Pins
 that show activity accurately indicate the RX and TX serial pin. Below is
 example results showing potential serial activity when a ``0x0A`` is sent at
 baud 115200 with TX set to PIN33 with active output showing on pin PIN27
@@ -351,7 +351,7 @@ and LOW there is a slight chance that the chip could be inadvertently be placed
 into a state that interrupts the normal operation of the system. To avoid this
 pins are set into a default state which is facilitated using a pull-up or
 pull-down resistor to the pins line (pull up means resistor connected to pin and
-Vcc, pull down means resistor connected to pin and ground). Nearly all
+VCC, pull down means resistor connected to pin and ground). Nearly all
 specifications recommend using resistors between 1k and 10k with many found
 implementations using 4.7k or 10k. The common pull-up/pull-down recommendations
 are given below. These are based on
@@ -368,8 +368,8 @@ the [Vendor JTAG Specifications](#vendor-jtag-specifications) Appendix.
 You can measure if a pin has a pull down by checking the level of resistance
 (using a multimeter) between a target pin and ground. Ground is common and can
 be found on metallic plates over chips or even the metal of a device's case. To
-determine pull up resistance you will need to determine the Vcc line of the chip
-first. In fact, you may need to find the Vcc Vref line typically found among
+determine pull up resistance you will need to determine the VCC line of the chip
+first. In fact, you may need to find the VCC Vref line typically found among
 your target JTAG set of pins. This sounds harder than it is in practice.
 
 To find the Vref line you will want to find all the pins of your target set that
@@ -587,7 +587,7 @@ an SD card as they share protocol and required pins. eMCP is similar but this
 adds RAM as well with its own pins for RAM which can be ignored.
 
 _todo: include images of common footprints for different BGA package sizes.
-Describe how to use an SD card, SD reader and tools such as riffbox._
+Describe how to use an SD card, SD reader and tools such as the Riffbox._
 
 ### Desolder and breakout
 
@@ -601,7 +601,7 @@ one side can be lifted off the board. This process is easy to see in this video:
 <a href=http://vimeo.com/11699576><img src=images/tsop_desolder.png></a>
 
 Once you have the chip out of the board you will clean the solder off of the
-pins with solderwick and then place it into a breakout board. The breakout board
+pins with solder wick and then place it into a breakout board. The breakout board
 you use needs to match the width of the chip and the spacing between the pins
 (0.5mm, 0.8mm). Here are some boards I've used:
 
@@ -720,7 +720,7 @@ modification. Some Arduino boards are switchable between 3.3v and 5v. For 1.8,
 1.6 or voltages higher then 5 I'd suggest these options in order of complexity:
 
 - Build a specialized voltage regulation shield. The [inputProtectionShield](https://github.com/dxa4481/inputProtectionShield) made by Dylan Ayrey was built and tested with JTAGenum.
-- Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009), [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit US](http://www.adafruit.com/product/395), and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the Vcc pin from your Arduino as the reference voltage for the HIGH side. For a reference voltage you can use a cheap lab power supply or any other device that supplies the same voltage with enough amp (500mAh should suffice.) Note: a Teensy++ and other boards that have been modified and stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So you may need to run your board at its native voltage.  
+- Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009), [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit US](http://www.adafruit.com/product/395), and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the VCC pin from your Arduino as the reference voltage for the HIGH side. For a reference voltage you can use a cheap lab power supply or any other device that supplies the same voltage with enough amp (500mAh should suffice.) Note: a Teensy++ and other boards that have been modified and stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So you may need to run your board at its native voltage.  
 [<img src="images/DSC06723.jpg" width=350>](images/DSC06723.jpg)
 
 ### JTAG Software and Cables
