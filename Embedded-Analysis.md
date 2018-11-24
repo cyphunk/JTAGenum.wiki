@@ -1,6 +1,8 @@
 -   _Update 2018-11-23: Added additional NAND details_
--   _Update 2018-08-27: Added information about RaspberryPi JTAGenum support and minor clarifications_
--   _Update 2018-08-21: Added information about dumping NAND FLASH memory and vendor specific JTAG documents_
+-   _Update 2018-08-27: Added information about RaspberryPi JTAGenum support and
+    minor clarifications_
+-   _Update 2018-08-21: Added information about dumping NAND FLASH memory and
+    vendor specific JTAG documents_
 
 # Embedded Analysis 
 <br>
@@ -304,7 +306,8 @@ line) with every possible pin combination you connect.
 **Scanning Tools**
 
 <table border=0>
-<tr><th>Tool</th><th>Links</th><th>Platform</th><th>Pin&nbsp;max</th><th>Voltages</th></tr>
+<tr><th>Tool</th><th>Links</th><th>Platform</th>
+    <th>Pin&nbsp;max</th><th>Voltages</th></tr>
 <tr style="background-color: #f6f8fa; color:#000;">
     <td>JTAGenum</td>
     <td><a href=http://github.com/cyphunk/JTAGenum>code/docs</a></td>
@@ -448,11 +451,11 @@ FLASH memory come in various forms. NOR, NAND and eMMC are common types. Each
 come in TSOP or BGA packaging.
 
 -   NOR is simple and has separate pins where address is supplied and pins where 
-    data comes out. The pin count can be up to 46 pins. The pin map can different 
-  between chip vendor.
--   NAND has 8 or 16 pins that both address input and data output are multiplexed 
-    across using a protocol. The pin maps for both BGA and TSOP are pretty 
-    standard across vendors.
+    data comes out. The pin count can be up to 46 pins. The pin map can differ
+	between chip vendor.
+-   NAND has 8 or 16 pins that both address input and data output are
+    multiplexed across using a protocol. The pin maps for both BGA and TSOP are 
+	pretty standard across vendors.
 -   eMMC is basically NAND inside but includes a controller results in the 
     interface operating like an SD card with 4 to 11 pins required. The BGA pin 
     map is standard across vendors depending on the BGA package size.
@@ -604,9 +607,9 @@ one side can be lifted off the board. This process is easy to see in this video:
 http://vimeo.com/11699576</a>
 
 Once you have the chip out of the board you will clean the solder off of the
-pins with solder wick and then place it into a breakout board. The breakout board
-you use needs to match the width of the chip and the spacing between the pins
-(0.5mm, 0.8mm). Here are some boards I've used:
+pins with solder wick and then place it into a breakout board. The breakout
+board you use needs to match the width of the chip and the spacing between the
+pins (0.5mm, 0.8mm). Here are some boards I've used:
 
 -   [Conrad](https://www.conrad.de/de/conrad-components-su520911-smd-adapter-epoxyd-l-x-b-725-mm-x-725-mm-35-m-rastermass-040-mm-050-mm-050-mm-065-531413.html) SMD-Adapter multiboard 0.40 0.50 0.50 0.65 0.80 1.27 mm. Also search for "pcb smd"
 -   [Distrelec](https://www.distrelec.de/search?q=prototyping+board) "Prototyping Boards" of various sizes
@@ -722,9 +725,22 @@ For 3.3v and 5v targets, you can use either Arduino or RaspberryPi without
 modification. Some Arduino boards are switchable between 3.3v and 5v. For 1.8,
 1.6 or voltages higher then 5 I'd suggest these options in order of complexity:
 
--   Build a specialized voltage regulation shield. The [inputProtectionShield](https://github.com/dxa4481/inputProtectionShield) made by Dylan Ayrey was built and tested with JTAGenum.
--   Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009), [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit US](http://www.adafruit.com/product/395), and others. For this arrangement, you provide a reference voltage to the LOW side of the shifter which matches your targets requirements and use the VCC pin from your Arduino as the reference voltage for the HIGH side. For a reference voltage you can use a cheap lab power supply or any other device that supplies the same voltage with enough amp (500mAh should suffice.) Note: a Teensy++ and other boards that have been modified and stepped down from 5v to 3.3v will not be able to drive more than 8 pins. So you may need to run your board at its native voltage.  
-[<img src="images/DSC06723.jpg" width=350>](images/DSC06723.jpg)
+-   Build a specialized voltage regulation shield. The 
+    [inputProtectionShield](https://github.com/dxa4481/inputProtectionShield) 
+    made by Dylan Ayrey was built and tested with JTAGenum.
+-   Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These
+    can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009),
+    [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit
+    US](http://www.adafruit.com/product/395), and others. For this arrangement,
+    you provide a reference voltage to the LOW side of the shifter which matches
+    your targets requirements and use the VCC pin from your Arduino as the
+    reference voltage for the HIGH side. For a reference voltage you can use a
+    cheap lab power supply or any other device that supplies the same voltage
+    with enough amp (500mAh should suffice.) Note: a Teensy++ and other boards
+    that have been modified and stepped down from 5v to 3.3v will not be able to
+    drive more than 8 pins. So you may need to run your board at its native
+    voltage.
+    [<img src="images/DSC06723.jpg" width=350>](images/DSC06723.jpg)
 
 ### JTAG Software and Cables
 
