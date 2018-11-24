@@ -598,7 +598,7 @@ simple. You can use a heat gun if you like but the simplest method is to just
 add gobs of solder to both sides of the chip so that when you heat up the solder
 one side can be lifted off the board. This process is easy to see in this video:
 
-<a href=http://vimeo.com/11699576><img src=images/tsop_desolder.png></a>
+<a href=http://vimeo.com/11699576 height=200><img src=images/tsop_desolder.png> http://vimeo.com/11699576</a>
 
 Once you have the chip out of the board you will clean the solder off of the
 pins with solder wick and then place it into a breakout board. The breakout board
