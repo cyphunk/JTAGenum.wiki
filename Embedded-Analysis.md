@@ -385,21 +385,20 @@ this state. If the JTAG port includes a Vref pin that would mean 4 pins in HIGH
 state would be found. To find the Vref pin choose a pin as the Vref candidate
 from the set of HIGH pins and measure the resistance between it and the other
 pins. Do this for each candidate. Vref will be the pin where the other pins in
-the set hold a common resistance value to it in a range between 1k to 10k.
+the set hold a common resistance value to it in a range between 1k to 10k. (Warning: this technique to find the Vref/Vcc pin has worked for me as much as it has failed.)
 
-In the process of determining the Vref pin you will now also know which pins
-could be either TDI, TMS or TMS. Later we will use what we understand of JTAG's
+In the process of determining the Vref pin you will have now removed that pin 
+from the possible candidate pins that could be TDI, TMS or TMS (by default HIGH). Later we will use what we understand of JTAG's
 default states (IDCODE or BYPASS) to define them more accurately but for now
-let's move to finding the TCK pin. To find the TCK pin measure the resistance to
+let's move to finding the TCK pin with a default state of LOW. To find the TCK pin measure the resistance to
 ground of all pins at or near 0v during normal device operation. Ideally, you
-will find one with a value between 1k and 10k. If not at least you have already
-likely thrown away many false candidates and reduced your brute force space.
+will find one pin with a value between 1k and 10k. If this is not what you find, perhaps the processing of checking helped remove some pins as TCK candidates. For example LOW pins whose resistance to GND is low (under 200k) or very high (over 1M).
 
 To "find" JTAG now we can use a common JTAG cable and connect only the required
 lines based that are determined by which default TAP state (IDCODE or BYPASS) we
 are testing first. Assuming the chip is in the IDCODE state, meaning the IDCODE
-register is already attached to TDO, we only need to find the TDO line and TCK
-line. We assume your search resulted in only one TCK candidate line so now you
+register is already attached to TDO, we only need to know the TDO line and TCK
+line, ignoring the other pins. Assuming your search resulted in only one TCK candidate line testing is easy as with TCK know you only need to find a single pin, TDO.  Now you
 can manually connect the TDO line of your JTAG cable to each of the 3 HIGH
 default lines from before. Connect each and execute your JTAG software (OpenOCD
 for ARM, MIPS targets) and attempt each line.
