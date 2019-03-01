@@ -636,7 +636,12 @@ preheat plate and brought to a temperature below the point of melting solder
 to melt the solder. Some rework stations come with temperature measurement 
 sensors but having a inexpensive IR Thermometer can be helpful.
 
-Once the cheap is removed from target it should be cleaned of solder and residue
+<a href=https://youtu.be/XRYkZTIbvUA>
+<img src=images/youtube_bga_desolder.jpg  width=400><br>
+https://youtu.be/XRYkZTIbvUA</a>
+
+
+Once the chip is removed from target it should be cleaned of solder and residue
 using solder wick and flux, and then further cleaned with alcohol. The clean 
 chip can be prepared for placement into a breakout board.
 
