@@ -1,16 +1,18 @@
+-   _Update 2019-03-01: Additional BGA handling information_
 -   _Update 2018-11-23: Added additional NAND details_
--   _Update 2018-08-27: Added information about RaspberryPi JTAGenum support and
-    minor clarifications_
--   _Update 2018-08-21: Added information about dumping NAND FLASH memory and
-    vendor specific JTAG documents_
+-   _Update 2018-08-27: Added information about RaspberryPi JTAGenum support and minor clarifications_
+-   _Update 2018-08-21: Added information about dumping NAND FLASH memory and vendor specific JTAG documents_
 
 # Embedded Analysis 
 <br>
 <a href="https://hekmek.squimp.com/details/">
 <img src="images/heckmeck 21.jpg" alt="Ceramic rendition of
 partial memory dump. Photography by Hanna Fuhrmann"></a>
-<br>
-<br>
+<br><br>
+_Photography of ceramics used in this document were made by [Hanna Fuhrmann](http://hannafuhrmann.net) for the
+[Hekmek exhibition](http://hekmek.squimp.com/). Making-of and [high resolution
+images here](https://hekmek.squimp.com/details/). Free for personal use, ask for other purposes_
+<br><br>
 
 - [Introduction](#introduction)
 - [Debug Interfaces](#debug-interfaces)
@@ -51,10 +53,6 @@ to find additional interfaces, examining the aesthetics of the target for clues
 that indicate points to look for interfaces or how to narrow the search space
 and dumping memory.
 
-_Photography of ceramics by [Hanna Fuhrmann](http://hannafuhrmann.net) for the
-[Hekmek exhibition](http://hekmek.squimp.com/). Making-of and [high resolution
-images here](https://hekmek.squimp.com/details/). Free for personal use, but
-please ask for other purposes_
 
 <br>
 <br>
@@ -602,13 +600,16 @@ simple. You can use a heat gun if you like but the simplest method is to just
 add gobs of solder to both sides of the chip so that when you heat up the solder
 one side can be lifted off the board. This process is easy to see in this video:
 
-<a href=http://vimeo.com/11699576><img src=images/tsop_desolder.png  width=400><br>
+<a href=http://vimeo.com/11699576>
+<img src=images/tsop_desolder.png  width=400><br>
 http://vimeo.com/11699576</a>
 
 Once you have the chip out of the board you will clean the solder off of the
 pins with solder wick and then place it into a breakout board. The breakout
 board you use needs to match the width of the chip and the spacing between the
 pins (0.5mm, 0.8mm). Here are some boards I've used:
+
+**Breakout Boards**
 
 -   [Conrad](https://www.conrad.de/de/conrad-components-su520911-smd-adapter-epoxyd-l-x-b-725-mm-x-725-mm-35-m-rastermass-040-mm-050-mm-050-mm-065-531413.html) SMD-Adapter multiboard 0.40 0.50 0.50 0.65 0.80 1.27 mm. Also search for "pcb smd"
 -   [Distrelec](https://www.distrelec.de/search?q=prototyping+board) "Prototyping Boards" of various sizes
@@ -621,30 +622,60 @@ document [MemoryBreakouts.pdf](documents/MemoryBreakouts.pdf)
 #### BGA
 
 A BGA chip can be extracted with a heat gun, hot air station, rework station or
-IR rework station. Heat is applied to the location of the chip until the chip
-can be tapped out of place. To reduce the likelihood that a trace is pulled from
-the PCB in the process or the target chip is destroyed a station with a preheat
-plate can be used to preheat the PCB just below the point of melting solder and
-then use a heat gun to then melt the solder.
+IR rework station. These can reasonable cost between 20 for a basic adjustable
+heat gun to 800. Heat is applied to the location of the chip until the chip can
+be tapped out of place. From experience the most valuable _upgrade_ to be  had
+over basic heat gun is adding and using a preheat plate. Many rework stations
+come with a preheat plate or one can be purchased separately or self-made with a
+ceramic tile (see [minute 13:41](https://youtu.be/vvzWaVvB908?t=821) for Ben
+Krasnow's self-made plate). A preheat plate helps reduce the chance a trace is
+pulled from the PCB in the process, or that the target chip is destroyed. Before
+applying heat directly to chip the entire board or target is placed over the
+preheat plate and brought to a temperature below the point of melting solder
+(180&deg;C 370&deg;F) and after this heat is then applied directly to chip area
+to melt the solder. Some rework stations come with temperature measurement 
+sensors but having a inexpensive IR Thermometer can be helpful.
 
-The chip then is placed in a breakout board compatible with the physical
-properties of the chip. E.g if the targets chip has pads that are 0.8mm spaced
-apart then a breakout board with this spacing should be acquired. The breakout
-board should also support the footprint of the target chip. E.g. for a NAND chip
-that is 11 x 9 pins it may be that only the center 8x6 are actually required,
-and a breakout board with proper spacing and grid array should be used. 
+Once the cheap is removed from target it should be cleaned of solder and residue
+using solder wick and flux, and then further cleaned with alcohol. The clean 
+chip can be prepared for placement into a breakout board.
 
-More exhaustive instructions to come. Please write for details. There is a
-mountain of strait forward tutorial videos that simply have not been fully
-edited yet.
+The breakout board chosen needs to match the physical properties of the chip. So
+if the targets chip has pads that are 0.8mm spaced apart then a breakout board
+with this spacing should be acquired. The breakout board should also support the
+footprint of the target chip. E.g. for a NAND chip that is 11 x 9 pins the 
+breakout board should have the same grid. It may be possible to reduce the
+total grid size of some of the outer rows on the target chip are not required.
+E.g. FBGA NAND only has active pins in the center which reduces the total 
+grid required down to 8 x 6. A list of locations you can purchase breakouts can
+be found in the **Breakout Boards** [TSOP](#TSOP) section above. 
 
-For breakouts...
+To prepare the chip for placement into a breakout board BGA balls can 
+be pushed into place by hand and needle using some flux paste to hold them in 
+place and a magnifying light if available. See this image for more detailed 
+instructions:
 
-For resoldering... try it by hand. Its relaxing:
+<a href="images/bga_reball_chipsolderprep_notes.JPG">
+<img src="images/bga_reball_chipsolderprep_notes.JPG"></a>
 
-<a href="images/bga_reball_chipsolderprep_notes.JPG"><img src="images/bga_reball_chipsolderprep_notes.JPG"></a>
+Alternatively the breakout board could be prepaired first rather than preparing
+the chip. To avoid BGA balls moving out of place place the airflow of the heat 
+gun to the lowest possible setting or heat the chip or breakout board from the
+back-side.
 
+<a href="images/bga_reball_DSC06702.JPG">
+<img src="images/bga_reball_DSC06702.JPG" width=250></a>
+<a href="images/bga_reball_DSC06707.JPG">
+<img src="images/bga_reball_DSC06707.JPG" width=250></a>
 
+**Additional Resources**
+-   [Stackexchange thread](https://electronics.stackexchange.com/questions/26116/safe-temperature-for-desoldering-smd-components-w-hot-air-rework-gun) on SMD rework temperatures
+-   [Mikrocontroller thread](https://www.mikrocontroller.net/topic/134157) 
+2009 (German) on rework stations and desoldering BGA chips ([archive](https://web.archive.org/web/20160324032309/https://www.mikrocontroller.net/topic/134157))
+-   [~20EU Tacklife T04](https://duckduckgo.com/?q=Tacklife+It+T04+Laser+Infrared&t=ffab&iax=videos&ia=videos) IR thermometer 
+-   [~800EU AOYUE Int710](https://duckduckgo.com/?q=AOYUE+Int710&t=brave&iax=videos&ia=videos) IR rework station with preheat plate and foot peddle is nice but not necessary
+-   [~300EU PUHUI T870A](https://duckduckgo.com/?q=T870A&t=brave&iax=videos&ia=videos) IR rework station with preheat plate is a good value
+-   [~150EU AOYUE Int968](https://duckduckgo.com/?q=AOYUE+Int968&t=brave&iax=videos&ia=videos) hot air soldering station (no preheat) is a very good value but you will have to get a preheat plate seperately (see [minute 13:41](https://youtu.be/vvzWaVvB908?t=821) for Ben Krasnow's self-made plate) or preheat around the target using the heat gun placed at a further distance from target before switching to directed heat on target chip.
 <br>
 <br>
 
