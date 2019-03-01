@@ -8,11 +8,11 @@
 <a href="https://hekmek.squimp.com/details/">
 <img src="images/heckmeck 21.jpg" alt="Ceramic rendition of
 partial memory dump. Photography by Hanna Fuhrmann"></a>
-<br><br>
+<br>
 
 _Photography of ceramics used in this document were made by [Hanna Fuhrmann](http://hannafuhrmann.net) for the [Hekmek exhibition](http://hekmek.squimp.com/). Making-of and [high resolution images here](https://hekmek.squimp.com/details/). Free for personal use, ask for other purposes_
 
-<br><br>
+<br>
 
 - [Introduction](#introduction)
 - [Debug Interfaces](#debug-interfaces)
