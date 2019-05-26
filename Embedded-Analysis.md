@@ -762,7 +762,9 @@ modification. Some Arduino boards are switchable between 3.3v and 5v. For 1.8,
 
 -   Build a specialized voltage regulation shield. The 
     [inputProtectionShield](https://github.com/dxa4481/inputProtectionShield) 
-    made by Dylan Ayrey was built and tested with JTAGenum.
+    made by Dylan Ayrey was built and tested with JTAGenum. An additional fork
+    if Dylan's shield has been built and tested by dipusone 
+    [inputShieldProtection](https://github.com/dipusone/inputShieldProtection)
 -   Cheap 4 or 8 pin bidirectional shift boards, as shown in image below. These
     can be found at [Sparkfun US/EU](https://www.sparkfun.com/products/12009),
     [Pimoroni UK/EU](https://shop.pimoroni.de/), [Adafruit
