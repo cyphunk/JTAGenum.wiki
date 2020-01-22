@@ -501,7 +501,7 @@ Execute:
 	or
 	flashrom -p linux_spi:dev=/dev/spidev0.0,spispeed=1000 \
       -r dump.bin -V -o log.file2 \
-	  -c MX25L3206E/ MX25L3208E
+	  -c MX25L3206E/MX25L3208E
 
 ### NOR
 
