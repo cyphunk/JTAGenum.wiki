@@ -460,10 +460,11 @@ come in TSOP or BGA packaging.
     interface operating like an SD card with 4 to 11 pins required. The BGA pin 
     map is standard across vendors depending on the BGA package size.
 
-The process of dumping memory for all but SPI FLASH will involve removing the chip from the board,
-except some cases for eMMC where you can dump in place (aka ISP). When removing
-the chip you will place it in a breakout board in order to connect to a reader.
-All of this will be covered in the following sections.
+The process of dumping memory will involve removing the chip from the board. In
+some cases such as with SPI and in some situations with eMMC it may be possible
+to dump in place (aka ISP). When removing the chip you will place it in a 
+breakout board in order to connect to a reader. All of this will be covered in
+the following sections.
 
 ### SPI
 
