@@ -485,10 +485,10 @@ modifying the code or using a similar target chip.
 
 Connect SPI pins to the [Raspberry Pi pins](https://pinout.xyz):
 
-* 25 gnd
-* 24 /cs   
-* 23 sck   
-* 17 vcc+hold+wp  
+* 25 GND
+* 24 /CS CE   
+* 23 SCK   
+* 17 VCC+HOLD+WP  
 * 21 MISO = master in = slave out ("so/do" of target)  
 * 19 MOSI = master out = slave in ("si/di" of target)
 
