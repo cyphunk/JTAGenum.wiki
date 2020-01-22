@@ -1,3 +1,4 @@
+-   _Update 2020-01-22: Added basic info on SPI dumping_
 -   _Update 2019-03-01: Additional BGA handling information_
 -   _Update 2018-11-23: Added additional NAND details_
 -   _Update 2018-08-27: Added information about RaspberryPi JTAGenum support and minor clarifications_
@@ -444,9 +445,10 @@ scripts](http://github.com/cyphunk/JTAGenum) to enumerate instructions.
 <br>
 <img src="images/_MG_9597.jpg">
 
-FLASH memory come in various forms. NOR, NAND and eMMC are common types. Each
+FLASH memory come in various forms. SPI, NOR, NAND and eMMC are common types. Each
 come in TSOP or BGA packaging.
 
+-   SPI FLASH is access through a serial interface with a few pins
 -   NOR is simple and has separate pins where address is supplied and pins where 
     data comes out. The pin count can be up to 46 pins. The pin map can differ
 	between chip vendor.
@@ -457,10 +459,39 @@ come in TSOP or BGA packaging.
     interface operating like an SD card with 4 to 11 pins required. The BGA pin 
     map is standard across vendors depending on the BGA package size.
 
-The process of dumping memory will involve removing the chip from the board,
+The process of dumping memory for all but SPI FLASH will involve removing the chip from the board,
 except some cases for eMMC where you can dump in place (aka ISP). When removing
 the chip you will place it in a breakout board in order to connect to a reader.
 All of this will be covered in the following sections.
+
+### SPI
+
+SPI FLASH memory has a simple serial interface that can be dumped using the Flashrom.org software and a RaspberryPi. The memory can be dumped with chip remaining in place but target device off, with power provided from the Raspberry Pi. Alternatively if issues persist remove the chip from target and connect directly to RaspberryPi.
+
+Common SPI FLASH pins:
+
+<a href=images/SPI_FLASH_pins.png><img src=images/SPI_FLASH_pins.png width=300></a>
+
+You may first check that Flashrom.org software supports your target chip by reviewing the [Support Hardware list](https://flashrom.org/Supported_hardware). If your chip is not supported it still may be possible to dump the chip by modifying the code or using a similar target chip. 
+
+Connect SPI pins to the [Raspberry Pi pins](https://pinout.xyz):
+
+* 25 gnd
+* 24 /cs   
+* 23 sck   
+* 17 vcc+hold+wp  
+* 21 MISO = master in = slave out ("so/do" of target)  
+* 19 MOSI = master out = slave in ("si/di" of target)
+
+On the Raspberry Pi install flashrom either from [sources](https://github.com/flashrom/flashrom) or apt-get.
+
+Execute:
+
+	flashrom -p linux_spi:dev=/dev/spidev0.0,spispeed=1000
+	or
+	flashrom -p linux_spi:dev=/dev/spidev0.0,spispeed=1000 \
+      -r dump.bin -V -o log.file2 \
+	  -c MX25L3206E/ MX25L3208E
 
 ### NOR
 
