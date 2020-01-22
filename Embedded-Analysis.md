@@ -468,13 +468,20 @@ the following sections.
 
 ### SPI
 
-SPI FLASH memory has a simple serial interface that can be dumped using the Flashrom.org software and a RaspberryPi. The memory can be dumped with chip remaining in place but target device off, with power provided from the Raspberry Pi. Alternatively if issues persist remove the chip from target and connect directly to RaspberryPi.
+SPI FLASH memory has a simple serial interface that can be dumped using the 
+Flashrom.org software and a RaspberryPi. The memory can be dumped with chip 
+remaining in place but target device off, with power provided from the 
+Raspberry Pi. Alternatively if issues persist remove the chip from target and 
+connect directly to RaspberryPi.
 
 Common SPI FLASH pins:
 
 <a href=images/SPI_FLASH_pins.png><img src=images/SPI_FLASH_pins.png width=300></a>
 
-You may first check that Flashrom.org software supports your target chip by reviewing the [Support Hardware list](https://flashrom.org/Supported_hardware). If your chip is not supported it still may be possible to dump the chip by modifying the code or using a similar target chip. 
+You may first check that Flashrom.org software supports your target chip by 
+reviewing the [Support Hardware list](https://flashrom.org/Supported_hardware).
+If your chip is not supported it still may be possible to dump the chip by 
+modifying the code or using a similar target chip. 
 
 Connect SPI pins to the [Raspberry Pi pins](https://pinout.xyz):
 
@@ -485,7 +492,8 @@ Connect SPI pins to the [Raspberry Pi pins](https://pinout.xyz):
 * 21 MISO = master in = slave out ("so/do" of target)  
 * 19 MOSI = master out = slave in ("si/di" of target)
 
-On the Raspberry Pi install flashrom either from [sources](https://github.com/flashrom/flashrom) or apt-get.
+On the Raspberry Pi install flashrom either from 
+[sources](https://github.com/flashrom/flashrom) or apt-get.
 
 Execute:
 
