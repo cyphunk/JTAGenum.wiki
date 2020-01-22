@@ -25,6 +25,7 @@ _Photography of ceramics used in this document were made by [Hanna Fuhrmann](htt
 		- [JTAG Scanning By Hand](#jtag-scanning-by-hand)
 		- [Enumerating Instructions](#enumerating-instructions)
 - [FLASH Dumping](#flash-dumping)
+	- [SPI](#spi)
 	- [NOR](#nor)
 	- [NAND](#nand)
 	- [eMMC/eMCP](#emmcemcp)
