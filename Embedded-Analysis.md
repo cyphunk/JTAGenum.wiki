@@ -946,3 +946,4 @@ an archive of some vendor documentation concerning JTAG.
 
 -   ARM ([full spec pdf](documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.pdf),  [electrical only](documents/ARM_JTAG_Interface_signals_JTAG_Electrical_Page29.png))
 -   Freescale MC56F827xx ([full spec pdf](documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.pdf),  [electrical only](documents/Freescale_MC56F827xx_JTAG_Eletrical_Page4.png))
+-   Example: Cypress FX3 [datasheet](https://www.cypress.com/file/140296/download) declares: _"The JTAG TDI, TMS, and TRST# signals have fixed 50k internal pull-ups, and the TCK signal has a fixed 10k pull-down resistor"_
