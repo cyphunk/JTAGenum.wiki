@@ -1,3 +1,4 @@
+-   _Update 2020-11-28: Added reference to SWD scanning tool_
 -   _Update 2020-01-22: Added basic info on SPI dumping_
 -   _Update 2019-03-01: Additional BGA handling information_
 -   _Update 2018-11-23: Added additional NAND details_
@@ -315,6 +316,13 @@ line) with every possible pin combination you connect.
     <td>13&nbsp;to&nbsp;46</td>
     <td>5, 3.3v, (experimental 1.8v)</td></tr>
     <tr><td colspan=5>Dumb and simple. Number of pins dependent on Arduino (Teensy++ for 46) or RaspberryPi (26 by default). Arduino's available in 3.3v or 5v versions. RaspberryPi 3.3v. Odroid X4U for 1.8v. Or see <a href=#voltage-shifting>Voltage Shifting</a> Appendix for voltage level shift configurations</td></tr>
+<tr style="background-color: #f6f8fa; color:#000;">
+    <td>SWDscan and JTAGscan</td>
+    <td><a href=https://github.com/szymonh/SWDscan>SWDscan code/docs</a> <a href=https://github.com/szymonh/JTAGscan>JTAGscan code/docs</a></td>
+    <td>C Arduino SWD finder and JTAG finder</td>
+    <td>13&nbsp;to&nbsp;46</td>
+    <td>5, 3.3v, (experimental 1.8v)</td></tr>
+    <tr><td colspan=5>SWD scanning but also the JTAG scanner uses logic similar to Jtagulator</td></tr>
 <tr style="background-color: #f6f8fa; color:#000;">
     <td>JTAGulator</td>
     <td><a href=http://www.grandideastudio.com/portfolio/jtagulator/>code/docs</a></td>
