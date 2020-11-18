@@ -321,8 +321,8 @@ line) with every possible pin combination you connect.
     <td><a href=https://github.com/szymonh/SWDscan>SWDscan code/docs</a> <a href=https://github.com/szymonh/JTAGscan>JTAGscan code/docs</a></td>
     <td>C Arduino SWD finder and JTAG finder</td>
     <td>13&nbsp;to&nbsp;46</td>
-    <td>5, 3.3v, (experimental 1.8v)</td></tr>
-    <tr><td colspan=5>SWD scanning but also the JTAG scanner uses logic similar to Jtagulator</td></tr>
+    <td>5, 3.3v</td></tr>
+    <tr><td colspan=5>SWD scanning but also the JTAG scanner using logic similar to Jtagulator</td></tr>
 <tr style="background-color: #f6f8fa; color:#000;">
     <td>JTAGulator</td>
     <td><a href=http://www.grandideastudio.com/portfolio/jtagulator/>code/docs</a></td>
