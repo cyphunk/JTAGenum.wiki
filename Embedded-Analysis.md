@@ -500,6 +500,8 @@ Connect SPI pins to the [Raspberry Pi pins](https://pinout.xyz):
 * 21 MISO = master in = slave out ("so/do" of target)  
 * 19 MOSI = master out = slave in ("si/di" of target)
 
+Be sure the Raspberry Pi with SPI enabled using either ``raspi-config`` or making certain in ``/boot/config.txt`` contains ``dtparam=spi=on``.
+
 On the Raspberry Pi install flashrom either from 
 [sources](https://github.com/flashrom/flashrom) or apt-get.
 
