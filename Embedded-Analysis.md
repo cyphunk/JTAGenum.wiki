@@ -510,8 +510,10 @@ Execute:
 	flashrom -p linux_spi:dev=/dev/spidev0.0,spispeed=1000
 	or
 	flashrom -p linux_spi:dev=/dev/spidev0.0,spispeed=1000 \
-      -r dump.bin -V -o log.file2 \
-	  -c MX25L3206E/MX25L3208E
+          -r dump.bin -V -o log.file2 \
+          -c MX25L3206E/MX25L3208E
+
+Setting ``spispeed=1000`` is for 1Mhz. Lower if having issues. Also pay attention to voltage drop messages in RPi dmesg. Be sure you are giving RPi enough power.
 
 ### NOR
 
