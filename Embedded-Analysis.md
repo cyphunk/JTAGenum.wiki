@@ -43,7 +43,7 @@ _Photography of ceramics used in this document were made by [Hanna Fuhrmann](htt
 	- [Entropy](#entropy)
 	- [Signatures](#signatures)
 	- [Serial Inverted](#serial-inverted)
-	- [JTAG OCD test configuration](#jtag-ocd-test-configuration
+	- [JTAG OCD test configuration](#jtag-ocd-test-configuration)
 - [Vendor JTAG Specifications](#vendor-jtag-specifications)
 
 <br>
