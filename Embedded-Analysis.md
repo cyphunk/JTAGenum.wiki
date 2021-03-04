@@ -42,6 +42,8 @@ _Photography of ceramics used in this document were made by [Hanna Fuhrmann](htt
 	- [Firmware Analysis](#firmware-analysis)
 	- [Entropy](#entropy)
 	- [Signatures](#signatures)
+	- [Serial Inverted](#serial-inverted)
+	- [JTAG OCD test configuration](#jtag-ocd-test-configuration
 - [Vendor JTAG Specifications](#vendor-jtag-specifications)
 
 <br>
@@ -252,8 +254,6 @@ individually. Example output shows likely serial (TX=PIN33, RX=PIN27):
 When an active pin(s) is found, connect a serial cable to explore further. It is
 useful to have an RS232 to USB breakout cable or board. Be sure to have one that
 operates at your targets voltage (e.g. 3.3v or 5v and some are switchable).
-
-
 
 ### JTAG
 <br>
@@ -949,6 +949,49 @@ You can use the byte offsets and slice the file (dd is your friend) and attempt
 to decompress or mount file systems. For example to attempt to uncompress the
 GZIP segment that _may_ have been found at ``0x002e7944``:   ``dd
 if=targetfile.raw of=targetfile.002e7944.gz bs=1 skip=$((0x002e7944))``
+
+### Serial Inverted
+
+For some targets the serial interface may be inverted. To connect to these interfaces you can use a software serial interface or if your using a FTDI USB2Serial connector you can reconfigure the FTDI chip to invert RX and TX. 
+
+* To Change FTDI USB2Serial configuration. Set RX and TX lines to inverted with the [FT PROG windows utility](https://ftdichip.com/utilities/) or on linux use [ftx-prog](https://github.com/richardeoin/ftx-prog) or [ftdi_prog](https://github.com/AlamyLiu/ftdi_prog). (alternatively the ``ftdi_eeprom`` utility that comes with libftdi: ``sudo ftdi_eeprom --read-eeprom /usr/share/doc/libftdipp1/example.conf``. That will write eeprom to ``eeprom.new`` (``filename`` value in the conf file) but this is a binary file you must then modify and write back) 
+
+### JTAG OCD test configuration
+
+After connecting JTAG emulator to correct pins, steps to check if it is active or disabled
+
+* Segger JLink with SWD target:
+  - ``JLinkExe -device Cortex-M0 -if SWD -Speed 4000``
+  - ``connect``  
+    expected result: __Found SW-DP with ID 0xCHIPID__
+  - ``halt``  
+    expected result:  
+    ```PC = 00011434, CycleCnt = 00000000
+    R0 = 20000093, R1 = 0000008F, R2 = E000E200, R3 = 0000008F
+    R4 = 20002058, R5 = 00000000, R6 = 00026084, R7 = 00000001
+    R8 = FFFFFFFF, R9 = FFFFFFFF, R10= FFFFFFFF, R11= FFFFFFFF
+    R12= 00000000
+    SP(R13)= 20003BF0, MSP= 20003BF0, PSP= FFFFFFFC, R14(LR) = 0000114F
+    XPSR = 61000000: APSR = nZCvq, EPSR = 01000000, IPSR = 000 (NoException)
+    CFBP = 00000000, CONTROL = 00, FAULTMASK = 00, BASEPRI = 00, PRIMASK = 00
+    FPU regs: FPU not enabled / not implemented on connected CPU.```
+  - ``step``, ``go``, ``r``
+  - ``savebin dump_0.bin 0x0, 0x1000000``
+* OpenOCD
+  - ```cat <<EOF > openocd.cfg
+    interface jlink
+    #adapter_khz 40
+    adapter_khz 4000
+    transport select swd
+    proc attach () {
+     init
+     reset run
+    }
+    swd newdap ourtarget cpu -expected-id 0x{CHIPID}
+    # -irlen 4
+    dap create ourtarget.dap -chain-position ourtarget.cpu
+    target create ourtarget.cpu cortex_m -dap ourtarget.dap
+    #cortex_m dbginit```
 
 ## Vendor JTAG Specifications
 
