@@ -963,7 +963,7 @@ After connecting JTAG emulator to correct pins, steps to check if it is active o
 * Segger JLink with SWD target:
   - ``JLinkExe -device Cortex-M0 -if SWD -Speed 4000``
   - ``JLinkExe -device Cortex-M0 -if JTAG -Speed 4000``  
-    (for supported ``-device`` types see [device list](https://www.segger.com/products/debug-probes/j-link/technology/cpus-and-devices/overview-of-supported-cpus-and-devices/) and use the same core name as listed)
+    (for supported ``-device`` types see [device list](https://www.segger.com/products/debug-probes/j-link/technology/cpus-and-devices/overview-of-supported-cpus-and-devices/) and use the same core name as listed, and see [user reference](https://wiki.segger.com/J-Link_Commander))
   - ``connect``  
     expected result: __Found SW-DP with ID 0xCHIPID__
   - ``halt``  
