@@ -2,11 +2,13 @@
 
 Some notes from examining electrical characteristics of pins. 
 
-Procedure:
+## Procedure:
 * Note ground pins GND while device off
 * Note voltage of pins when device on
 * Note resistance between pins and GND when device off
 * Note resistance between pins and Vcc when device off, if Vcc pin is known
+
+See notes in [[Embedded Analysis]] JTAG by hand section for expected pullups and resistance.
 
 ## Reference 
 For copy+paste into project notes
