@@ -55,6 +55,6 @@ Comparing the electrical characteristics of this target with a known common JTAG
 * 4 Pins with common 1k resistance to VCC were TDO/TDI/TMS/TCK. 
 
 It also broke certain assumtions:
-* I assumed TDI would have a pull down resistor to GND, and it does not. This could be because JTAG onn target is disabled.
+* I assumed TDI would have a pull down resistor to GND, and it does not. This could be because JTAG on this target is disabled.
 
  
