@@ -50,11 +50,20 @@ Single row:
 
 ### JTAG orientation success
 Comparing the electrical characteristics of this target with a known common JTAG header layout found online gave us a few rules to make note of:
-* Pin with lowest resistance to others was the VCC pin
-* Pin with highest resistance was RESET pin
-* 4 Pins with common 1k resistance to VCC were TDO/TDI/TMS/TCK. 
 
-It also broke certain assumtions:
-* I assumed TDI would have a pull down resistor to GND, and it does not. This could be because JTAG on this target is disabled.
+**VCC Pin**: Find the pin with the lowest resistance to others. Confirm by measuring operating voltage (typically 1.8V, 3.3V, or 5V) when the target is powered.
+
+**GND Pin**: Locate the pin with zero resistance to the chassis or ground. Verify using a continuity test.
+
+**RESET Pin**: Identify the pin with the highest resistance. It resets the target when pulled low and may have a pull-up to VCC.
+
+**TDO/TDI/TMS/TCK Pins**: Pins showing a 1kΩ resistance to VCC are typically the JTAG communication lines:
+
+    TCK: Clock activity.
+    TMS: Mode control.
+    TDI/TDO: Data input/output.
+
+Pin Behavior: Not all targets follow the expected JTAG behavior. A missing TDI pull-down could indicate that JTAG is disabled or repurposed.
+
 
  
